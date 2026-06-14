@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BABONG — Social Audit Dashboard · June 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg:       #F5F1EA;
+  --bg2:      #EEEAE3;
+  --bg3:      #E2DCD0;
+  --card:     #FFFFFF;
+  --card2:    #FAF8F4;
+  --border:   #DDD7CE;
+  --border2:  #C8BFB4;
+  --text:     #362117;
+  --text2:    #5A3E2F;
+  --text3:    #7E7868;
+  --text4:    #B4B691;
+  --accent:   #402E2A;
+  --wood:     #C16836;
+  --wood2:    #9E5228;
+  --ig:       #C13584;
+  --fb:       #1877F2;
+  --th:       #444444;
+  --green:    #2D7A54;
+  --red:      #B83232;
+  --amber:    #A0720A;
+  --pastel:   #EAE3C3;
+  --skin:     #EDCDBC;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,'Helvetica Neue',Helvetica,sans-serif;font-size:13px;line-height:1.5;}
+
+/* HEADER */
+.hdr{background:var(--accent);color:#EEEAE3;padding:14px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;}
+.hdr-logo{font-size:15px;letter-spacing:.22em;text-transform:uppercase;font-weight:400;}
+.hdr-sub{font-size:10px;letter-spacing:.14em;color:var(--text4);margin-top:2px;}
+.hdr-right{display:flex;gap:8px;align-items:center;}
+.badge{font-size:10px;letter-spacing:.08em;padding:3px 10px;border-radius:2px;border:1px solid rgba(238,234,227,.25);color:#EEEAE3;}
+.badge.live{border-color:var(--wood);color:var(--wood);}
+
+/* TIME TABS */
+.time-bar{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;display:flex;gap:0;}
+.t-btn{background:none;border:none;color:var(--text3);padding:10px 18px;cursor:pointer;font-size:12px;letter-spacing:.04em;border-bottom:2px solid transparent;}
+.t-btn:hover{color:var(--text2);}
+.t-btn.active{color:var(--accent);border-bottom-color:var(--wood);}
+
+/* CHANNEL NAV */
+.ch-bar{background:var(--card);border-bottom:1px solid var(--border);padding:0 32px;display:flex;}
+.c-btn{background:none;border:none;color:var(--text3);padding:13px 20px;cursor:pointer;font-size:12px;letter-spacing:.04em;border-bottom:2px solid transparent;display:flex;align-items:center;gap:7px;}
+.c-btn:hover{color:var(--text);}
+.c-btn.active{color:var(--text);border-bottom-color:var(--accent);}
+.cdot{width:7px;height:7px;border-radius:50%;}
+.cdot-all{background:var(--wood);}
+.cdot-ig{background:var(--ig);}
+.cdot-fb{background:var(--fb);}
+.cdot-th{background:var(--th);}
+
+/* MAIN */
+.main{padding:28px 32px;max-width:1380px;margin:0 auto;}
+.panel{display:none;}
+.panel.active{display:block;}
+
+/* SECTION */
+.sec{margin-bottom:30px;}
+.sec-title{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+
+/* GRID */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.g21{display:grid;grid-template-columns:2fr 1fr;gap:12px;}
+.g12{display:grid;grid-template-columns:1fr 2fr;gap:12px;}
+.g31{display:grid;grid-template-columns:3fr 1fr;gap:12px;}
+
+/* CARD */
+.card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:18px;}
+.card.sm{padding:14px 16px;}
+.card-lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;}
+.card-val{font-size:28px;color:var(--text);line-height:1;margin-bottom:4px;}
+.card-sub{font-size:11px;color:var(--text3);}
+.up{color:var(--green);}
+.dn{color:var(--red);}
+.warn-c{color:var(--amber);}
+
+/* FUNNEL CARDS — primary KPI */
+.kpi-primary{background:var(--accent);border-radius:6px;padding:18px;color:#EEEAE3;}
+.kpi-primary .card-lbl{color:rgba(238,234,227,.6);}
+.kpi-primary .card-val{color:#EEEAE3;font-size:30px;}
+.kpi-primary .card-sub{color:rgba(238,234,227,.65);}
+
+/* PROGRESS */
+.prog-wrap{margin-top:10px;}
+.prog-row{display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-bottom:4px;}
+.prog-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:2px;}
+.pf-wood{background:var(--wood);}
+.pf-ig{background:var(--ig);}
+.pf-fb{background:var(--fb);}
+.pf-th{background:var(--th);}
+.pf-green{background:var(--green);}
+.pf-red{background:var(--red);}
+
+/* COMPARE BARS */
+.cmp-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.cmp-lbl{width:130px;font-size:11px;color:var(--text3);flex-shrink:0;}
+.cmp-track{flex:1;height:5px;background:var(--bg2);border-radius:3px;overflow:hidden;}
+.cmp-fill{height:100%;border-radius:3px;}
+.cmp-val{width:38px;text-align:right;font-size:11px;color:var(--text2);}
+
+/* TABLES */
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);text-align:left;padding:7px 10px 9px;border-bottom:1px solid var(--border);background:var(--bg2);}
+.tbl th.r,.tbl td.r{text-align:right;}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text2);vertical-align:top;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:var(--bg);}
+.tbl .tv{color:var(--text);font-weight:500;}
+.tbl .ta{color:var(--wood);}
+.tbl .ti{font-size:10px;color:var(--text4);}
+
+/* STATUS BADGES */
+.sts{font-size:10px;padding:2px 7px;border-radius:2px;display:inline-block;}
+.sts-g{background:rgba(45,122,84,.1);color:var(--green);}
+.sts-w{background:rgba(160,114,10,.1);color:var(--amber);}
+.sts-r{background:rgba(184,50,50,.1);color:var(--red);}
+.sts-b{background:rgba(24,119,242,.1);color:var(--fb);}
+
+/* SCORECARD */
+.score-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;}
+.sc-head{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);padding:8px 12px;border-bottom:1px solid var(--border);text-align:left;background:var(--bg2);}
+.sc-row{display:contents;}
+.sc-cell{padding:10px 12px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text2);vertical-align:top;}
+.sc-cell.center{display:flex;align-items:center;}
+.sc-dim{color:var(--text);font-size:12px;}
+
+/* INSIGHT CARDS */
+.ins{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px;border-left:3px solid var(--wood);margin-bottom:10px;}
+.ins.good{border-left-color:var(--green);}
+.ins.warn{border-left-color:var(--amber);}
+.ins.crit{border-left-color:var(--red);}
+.ins-tag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--wood);margin-bottom:5px;}
+.ins.good .ins-tag{color:var(--green);}
+.ins.warn .ins-tag{color:var(--amber);}
+.ins.crit .ins-tag{color:var(--red);}
+.ins-body{font-size:12px;color:var(--text2);line-height:1.65;}
+.ins-body strong{color:var(--text);}
+
+/* ACTION CARDS */
+.act{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:18px 20px;display:grid;grid-template-columns:32px 1fr;gap:14px;margin-bottom:10px;}
+.act-num{width:32px;height:32px;border:1px solid var(--wood2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--wood);flex-shrink:0;}
+.act-title{font-size:13px;color:var(--text);margin-bottom:5px;font-weight:500;}
+.act-body{font-size:12px;color:var(--text2);line-height:1.65;}
+.act-metric{display:inline-block;margin-top:8px;font-size:10px;letter-spacing:.04em;color:var(--wood2);background:var(--pastel);padding:3px 8px;border-radius:2px;}
+
+/* POST TABLE */
+.post-tbl{width:100%;border-collapse:collapse;}
+.post-tbl th{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);padding:7px 8px;border-bottom:1px solid var(--border);background:var(--bg2);white-space:nowrap;}
+.post-tbl th.r,.post-tbl td.r{text-align:right;}
+.post-tbl td{padding:10px 8px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text2);vertical-align:top;}
+.post-tbl tr:last-child td{border-bottom:none;}
+.post-tbl tr:hover td{background:var(--bg);}
+.post-rank{font-size:16px;color:var(--text4);width:24px;text-align:center;}
+.post-title{color:var(--text);font-size:12px;max-width:240px;}
+.post-meta{font-size:10px;color:var(--text4);margin-top:3px;}
+.post-obs{font-size:10px;color:var(--text3);margin-top:4px;line-height:1.5;font-style:italic;}
+.post-link{font-size:10px;color:var(--fb);text-decoration:none;}
+.post-link:hover{text-decoration:underline;}
+.type-pill{font-size:9px;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:2px;display:inline-block;margin-top:3px;}
+.tp-reel{background:rgba(193,53,132,.1);color:var(--ig);}
+.tp-post{background:rgba(193,104,54,.1);color:var(--wood2);}
+.tp-carousel{background:rgba(24,119,242,.1);color:var(--fb);}
+
+/* WEEK SELECTOR */
+.wk-tabs{display:flex;gap:6px;margin-bottom:16px;}
+.wk-btn{padding:6px 16px;border:1px solid var(--border);border-radius:20px;font-size:11px;color:var(--text3);cursor:pointer;background:none;}
+.wk-btn.active{border-color:var(--wood);color:var(--wood);background:var(--pastel);}
+
+/* WEEK PANEL */
+.wk-panel{display:none;}
+.wk-panel.active{display:block;}
+
+/* EXEC SUMMARY */
+.exec{background:var(--accent);color:#EEEAE3;border-radius:6px;padding:20px 24px;margin-bottom:20px;}
+.exec-title{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(238,234,227,.6);margin-bottom:10px;}
+.exec-body{font-size:13px;color:#EEEAE3;line-height:1.7;}
+.exec-body strong{color:var(--pastel);}
+.exec-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;}
+.exec-stat .val{font-size:22px;color:#EEEAE3;margin-bottom:2px;}
+.exec-stat .lbl{font-size:10px;color:rgba(238,234,227,.55);letter-spacing:.06em;}
+
+/* COMMENT FEED */
+.cmt{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);}
+.cmt:last-child{border-bottom:none;}
+.cmt-avatar{width:28px;height:28px;border-radius:50%;background:var(--bg3);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text3);}
+.cmt-body{flex:1;}
+.cmt-user{font-size:11px;color:var(--text2);font-weight:500;margin-bottom:2px;}
+.cmt-text{font-size:12px;color:var(--text);}
+.cmt-meta{font-size:10px;color:var(--text4);margin-top:3px;}
+.cmt-insight{font-size:10px;font-style:italic;color:var(--wood2);margin-top:2px;}
+
+/* ACTIVE TIME */
+.time-grid{display:grid;grid-template-columns:50px repeat(7,1fr);gap:4px;align-items:center;}
+.time-day{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);text-align:center;}
+.time-slot{font-size:9px;color:var(--text3);}
+.time-cell{height:20px;border-radius:2px;background:var(--border);}
+.time-hi-1{background:rgba(193,104,54,.2);}
+.time-hi-2{background:rgba(193,104,54,.45);}
+.time-hi-3{background:rgba(193,104,54,.75);}
+.time-hi-4{background:var(--wood);}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:18px 0;}
+
+/* DM RESPONSE BADGE */
+.dm-target{display:inline-flex;align-items:center;gap:8px;background:var(--pastel);border:1px solid rgba(193,104,54,.3);border-radius:4px;padding:8px 14px;}
+.dm-icon{font-size:16px;}
+.dm-text{font-size:12px;color:var(--text2);}
+.dm-text strong{color:var(--accent);}
+
+canvas{max-width:100%;}
+@media(max-width:900px){.g4,.g3{grid-template-columns:1fr 1fr;}.g21,.g12,.g31{grid-template-columns:1fr;}.main{padding:16px;}.hdr,.time-bar,.ch-bar{padding-left:16px;padding-right:16px;}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div>
+    <div class="hdr-logo">BABONG Jewelry</div>
+    <div class="hdr-sub">Social Audit Dashboard · June 2026</div>
+  </div>
+  <div class="hdr-right">
+    <div class="badge">Founder View</div>
+    <div class="badge live">● Live · 14 Jun 2026</div>
+  </div>
+</div>
+
+<!-- TIME FILTER -->
+<div class="time-bar">
+  <button class="t-btn active" onclick="setTime('30d',this)">30 Ngày (1–14 Jun)</button>
+  <button class="t-btn" onclick="setTime('w1',this)">Tuần 1 · 1–7 Jun</button>
+  <button class="t-btn" onclick="setTime('w2',this)">Tuần 2 · 8–14 Jun</button>
+</div>
+
+<!-- CHANNEL NAV -->
+<div class="ch-bar">
+  <button class="c-btn active" onclick="setCh('all',this)"><span class="cdot cdot-all"></span>Tổng quan</button>
+  <button class="c-btn" onclick="setCh('ig',this)"><span class="cdot cdot-ig"></span>Instagram</button>
+  <button class="c-btn" onclick="setCh('fb',this)"><span class="cdot cdot-fb"></span>Facebook</button>
+  <button class="c-btn" onclick="setCh('th',this)"><span class="cdot cdot-th"></span>Threads</button>
+</div>
+
+<div class="main">
+
+<!-- ═══════════════════ TỔNG QUAN ═══════════════════ -->
+<div id="panel-all" class="panel active">
+
+  <!-- PRIMARY OBJECTIVES -->
+  <div class="sec">
+    <div class="sec-title">KPI Dashboard — Primary Objectives · Mục tiêu 2 tháng (Jun–Jul 2026)</div>
+    <div class="g4">
+      <div class="kpi-primary">
+        <div class="card-lbl">Tổng Orders</div>
+        <div class="card-val">150</div>
+        <div class="card-sub">75/tháng avg · 2 tháng</div>
+      </div>
+      <div class="kpi-primary">
+        <div class="card-lbl">Doanh thu</div>
+        <div class="card-val">₫175M</div>
+        <div class="card-sub">AOV ~₫1.17M · ₫87.5M/tháng</div>
+      </div>
+      <div class="kpi-primary">
+        <div class="card-lbl">DM Inquiries</div>
+        <div class="card-val">550</div>
+        <div class="card-sub">IG + FB Messenger · 275/tháng</div>
+      </div>
+      <div class="kpi-primary">
+        <div class="card-lbl">Paid Meta ROAS</div>
+        <div class="card-val">2.4×</div>
+        <div class="card-sub">₫14.4M/tháng ad spend · 60 orders</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVENUE FUNNEL -->
+  <div class="sec">
+    <div class="sec-title">Revenue Funnel — Channel Breakdown (2-month target)</div>
+    <div class="card">
+      <div class="g3" style="gap:0;border:1px solid var(--border);border-radius:4px;overflow:hidden;">
+        <div style="padding:14px;border-right:1px solid var(--border);">
+          <div class="card-lbl" style="color:var(--fb)">Facebook Organic</div>
+          <div style="font-size:20px;color:var(--text);">45 orders</div>
+          <div class="card-sub">₫52.5M · 30%</div>
+          <div class="card-sub" style="margin-top:4px">180 DMs · 25% CVR</div>
+        </div>
+        <div style="padding:14px;border-right:1px solid var(--border);">
+          <div class="card-lbl" style="color:var(--ig)">Instagram Organic</div>
+          <div style="font-size:20px;color:var(--text);">26 orders</div>
+          <div class="card-sub">₫29.75M · 17%</div>
+          <div class="card-sub" style="margin-top:4px">130 DMs · 20% CVR</div>
+        </div>
+        <div style="padding:14px;">
+          <div class="card-lbl" style="color:var(--wood)">Paid Meta Messenger</div>
+          <div style="font-size:20px;color:var(--text);">79 orders</div>
+          <div class="card-sub">₫92.75M · 53%</div>
+          <div class="card-sub" style="margin-top:4px">310 paid DMs · 25% CVR</div>
+        </div>
+      </div>
+      <div style="margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div class="dm-target">
+          <span class="dm-icon">⚡</span>
+          <span class="dm-text"><strong>DM Response Time Target: &lt; 20 phút</strong> — 9 DMs/ngày · CVR 25%</span>
+        </div>
+        <div style="font-size:11px;color:var(--text3);">DM → Purchase CVR: 18% floor · <span style="color:var(--wood)">25% target</span> · 35% aspirational</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLATFORM TARGETS -->
+  <div class="sec">
+    <div class="sec-title">Platform Targets — Tiến độ (Day 14/60)</div>
+    <div class="g4">
+      <div class="card sm">
+        <div class="card-lbl">IG Followers</div>
+        <div class="card-val" style="font-size:24px">124</div>
+        <div class="card-sub">Target T2: <strong>800</strong> · Floor: 400</div>
+        <div class="prog-wrap"><div class="prog-row"><span>15.5%</span><span class="up">↑ 417% từ 24</span></div><div class="prog-bar"><div class="prog-fill pf-ig" style="width:15.5%"></div></div></div>
+      </div>
+      <div class="card sm">
+        <div class="card-lbl">FB Followers</div>
+        <div class="card-val" style="font-size:24px">116</div>
+        <div class="card-sub">Target T2: <strong>500</strong> · Floor: 200</div>
+        <div class="prog-wrap"><div class="prog-row"><span>23.2%</span><span class="up">↑ 262% từ 32</span></div><div class="prog-bar"><div class="prog-fill pf-fb" style="width:23.2%"></div></div></div>
+      </div>
+      <div class="card sm">
+        <div class="card-lbl">Tổng DM Conversations</div>
+        <div class="card-val" style="font-size:24px">26</div>
+        <div class="card-sub">IG: <strong>15</strong> · FB: <strong>11</strong> · Target/tháng: 275</div>
+        <div class="prog-wrap"><div class="prog-row"><span>9.5% target tháng</span><span class="up">FB 15 phút · 72.7% rate</span></div><div class="prog-bar"><div class="prog-fill pf-wood" style="width:9.5%"></div></div></div>
+      </div>
+      <div class="card sm">
+        <div class="card-lbl">⚡ DM Response Time</div>
+        <div class="card-val" style="font-size:24px">15<span style="font-size:14px;color:var(--text3)"> phút</span></div>
+        <div class="card-sub">FB: 15 phút · IG: manual · Target: &lt; 20 phút</div>
+        <div class="prog-wrap"><div class="prog-row"><span class="up">✓ Đạt target</span><span>FB rate: 72.73%</span></div><div class="prog-bar"><div class="prog-fill pf-green" style="width:75%"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CURRENT vs KPI GOALS MINI-DASHBOARD -->
+  <div class="sec">
+    <div class="sec-title">Current Situation vs 2-Month KPI Goals</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+      <div class="card sm" style="border-left:3px solid var(--green)">
+        <div class="card-lbl">IG Reel Reach avg</div>
+        <div style="font-size:18px;color:var(--text);margin:4px 0">~3,000+</div>
+        <div class="card-sub">Target: 1,500 · Floor: 500</div>
+        <div class="prog-wrap"><div class="prog-bar"><div class="prog-fill pf-ig" style="width:100%"></div></div></div>
+        <div style="font-size:10px;color:var(--green);margin-top:4px">✓ Vượt target 2×</div>
+      </div>
+      <div class="card sm" style="border-left:3px solid var(--green)">
+        <div class="card-lbl">IG Engagement Rate</div>
+        <div style="font-size:18px;color:var(--text);margin:4px 0">2.14%</div>
+        <div class="card-sub">Target: 1.5% · Floor: 1.0%</div>
+        <div class="prog-wrap"><div class="prog-bar"><div class="prog-fill pf-ig" style="width:85%"></div></div></div>
+        <div style="font-size:10px;color:var(--green);margin-top:4px">✓ Vượt target</div>
+      </div>
+      <div class="card sm" style="border-left:3px solid var(--amber)">
+        <div class="card-lbl">IG Reels / tuần</div>
+        <div style="font-size:18px;color:var(--text);margin:4px 0">~1.5</div>
+        <div class="card-sub">Target: 3/tuần · Floor: 2</div>
+        <div class="prog-wrap"><div class="prog-bar"><div class="prog-fill pf-ig" style="width:50%"></div></div></div>
+        <div style="font-size:10px;color:var(--amber);margin-top:4px">⚠ Cần tăng gấp đôi</div>
+      </div>
+      <div class="card sm" style="border-left:3px solid var(--red)">
+        <div class="card-lbl">IG Bio Link CTR</div>
+        <div style="font-size:18px;color:var(--text);margin:4px 0">5.8%</div>
+        <div class="card-sub">Target: 12%+ · 64/1,100 visits</div>
+        <div class="prog-wrap"><div class="prog-bar"><div class="prog-fill pf-ig" style="width:48%"></div></div></div>
+        <div style="font-size:10px;color:var(--red);margin-top:4px">✗ Gap lớn — cần CTA</div>
+      </div>
+      <div class="card sm" style="border-left:3px solid var(--red)">
+        <div class="card-lbl">IG Save Rate</div>
+        <div style="font-size:18px;color:var(--text);margin:4px 0">~0.3%</div>
+        <div class="card-sub">Target: 1.0% · Floor: 0.5%</div>
+        <div class="prog-wrap"><div class="prog-bar"><div class="prog-fill pf-ig" style="width:30%"></div></div></div>
+        <div style="font-size:10px;color:var(--red);margin-top:4px">✗ Dưới floor (trừ Jun 5: 2.2%)</div>
+      </div>
+      <div class="card sm" style="border-left:3px solid var(--green)">
+        <div class="card-lbl">FB Engagement Rate</div>
+        <div style="font-size:18px;color:var(--text);margin:4px 0">3.4%</div>
+        <div class="card-sub">Target: 2.0% · Benchmark: 0.5–1%</div>
+        <div class="prog-wrap"><div class="prog-bar"><div class="prog-fill pf-fb" style="width:100%"></div></div></div>
+        <div style="font-size:10px;color:var(--green);margin-top:4px">✓ Vượt 3× benchmark</div>
+      </div>
+      <div class="card sm" style="border-left:3px solid var(--green)">
+        <div class="card-lbl">⚡ DM Response Time</div>
+        <div style="font-size:18px;color:var(--text);margin:4px 0">15 phút</div>
+        <div class="card-sub">Target: &lt;20 phút · FB 72.73% rate</div>
+        <div class="prog-wrap"><div class="prog-bar"><div class="prog-fill pf-green" style="width:75%"></div></div></div>
+        <div style="font-size:10px;color:var(--green);margin-top:4px">✓ Đạt target</div>
+      </div>
+      <div class="card sm" style="border-left:3px solid var(--amber)">
+        <div class="card-lbl">Tổng DM / target tháng</div>
+        <div style="font-size:18px;color:var(--text);margin:4px 0">26 / 275</div>
+        <div class="card-sub">IG 15 + FB 11 · Day 14</div>
+        <div class="prog-wrap"><div class="prog-bar"><div class="prog-fill pf-wood" style="width:9.5%"></div></div></div>
+        <div style="font-size:10px;color:var(--amber);margin-top:4px">⚠ Cần paid + organic scale</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT MIX — ALL 3 CHANNELS -->
+  <div class="sec">
+    <div class="sec-title">Content Mix — Views theo loại nội dung · IG · FB · Threads</div>
+    <div class="g3">
+      <div class="card">
+        <div class="card-lbl" style="color:var(--ig)">Instagram — Views (30d)</div>
+        <div style="position:relative;height:160px;"><canvas id="igMix"></canvas></div>
+        <div style="margin-top:10px;">
+          <div class="cmp-row"><div class="cmp-lbl">Reels</div><div class="cmp-track"><div class="cmp-fill" style="width:50.7%;background:var(--ig)"></div></div><div class="cmp-val">50.7%</div></div>
+          <div class="cmp-row"><div class="cmp-lbl">Stories</div><div class="cmp-track"><div class="cmp-fill" style="width:36.9%;background:var(--wood)"></div></div><div class="cmp-val">36.9%</div></div>
+          <div class="cmp-row"><div class="cmp-lbl">Posts</div><div class="cmp-track"><div class="cmp-fill" style="width:12.5%;background:var(--text4)"></div></div><div class="cmp-val">12.5%</div></div>
+        </div>
+        <div style="font-size:10px;color:var(--text3);margin-top:8px">Total: 21,152 views · 9,404 accounts reached</div>
+      </div>
+      <div class="card">
+        <div class="card-lbl" style="color:var(--fb)">Facebook — Views (28d)</div>
+        <div style="position:relative;height:160px;"><canvas id="fbMix"></canvas></div>
+        <div style="margin-top:10px;">
+          <div class="cmp-row"><div class="cmp-lbl">Reel</div><div class="cmp-track"><div class="cmp-fill" style="width:55.4%;background:var(--fb)"></div></div><div class="cmp-val">55.4%</div></div>
+          <div class="cmp-row"><div class="cmp-lbl">Link post</div><div class="cmp-track"><div class="cmp-fill" style="width:26.6%;background:var(--wood)"></div></div><div class="cmp-val">26.6%</div></div>
+          <div class="cmp-row"><div class="cmp-lbl">Multi-photo</div><div class="cmp-track"><div class="cmp-fill" style="width:10.6%;background:var(--text4)"></div></div><div class="cmp-val">10.6%</div></div>
+          <div class="cmp-row"><div class="cmp-lbl">Photo</div><div class="cmp-track"><div class="cmp-fill" style="width:5.3%;background:var(--bg3)"></div></div><div class="cmp-val">5.3%</div></div>
+        </div>
+        <div style="font-size:10px;color:var(--text3);margin-top:8px">Total: 33,094 views · ↑ 183,756% vs kỳ trước</div>
+      </div>
+      <div class="card">
+        <div class="card-lbl" style="color:var(--th)">Threads — Views (Jun 7–14)</div>
+        <div style="position:relative;height:160px;"><canvas id="thMix"></canvas></div>
+        <div style="margin-top:10px;">
+          <div class="cmp-row"><div class="cmp-lbl">Image post</div><div class="cmp-track"><div class="cmp-fill" style="width:75%;background:var(--th)"></div></div><div class="cmp-val">~75%</div></div>
+          <div class="cmp-row"><div class="cmp-lbl">Text thread</div><div class="cmp-track"><div class="cmp-fill" style="width:25%;background:var(--text4)"></div></div><div class="cmp-val">~25%</div></div>
+        </div>
+        <div style="font-size:10px;color:var(--text3);margin-top:8px">Total: 402 views tuần qua · ↑ 107% vs tuần trước</div>
+        <div style="font-size:10px;color:var(--amber);margin-top:4px">⚠ Full Insights unlock khi đạt 100 followers (hiện: 4)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIAGNOSTIC SCORECARD -->
+  <div class="sec">
+    <div class="sec-title">Diagnostic Audit Scorecard — Instagram vs Facebook</div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="score-grid">
+        <div class="sc-head left">Dimension</div>
+        <div class="sc-head" style="color:var(--ig)">Instagram</div>
+        <div class="sc-head" style="color:var(--fb)">Facebook</div>
+
+        <div class="sc-cell"><div><div class="sc-dim">Profile Optimization</div><div style="font-size:10px;color:var(--text3)">Bio, link, highlights, avatar consistency</div></div></div>
+        <div class="sc-cell"><span class="sts sts-g">Strong</span><div style="font-size:10px;color:var(--text3);margin-top:4px">Bio rõ, 2 Highlights, link hoạt động, avatar nhất quán</div></div>
+        <div class="sc-cell"><span class="sts sts-w">Needs Work</span><div style="font-size:10px;color:var(--amber);margin-top:4px">→ Thiếu Stories highlights · Category "Jewellery" đúng nhưng bio không có price anchor · Chưa có pinned post nổi bật</div></div>
+
+        <div class="sc-cell"><div><div class="sc-dim">Content Quality</div><div style="font-size:10px;color:var(--text3)">Visual cohesion, copy, value ratio, pillars</div></div></div>
+        <div class="sc-cell"><span class="sts sts-g">Strong</span><div style="font-size:10px;color:var(--text3);margin-top:4px">Visual identity nhất quán, brand voice đặc trưng, bilingual tự nhiên</div></div>
+        <div class="sc-cell"><span class="sts sts-w">Needs Work</span><div style="font-size:10px;color:var(--amber);margin-top:4px">→ Content = 100% cross-post từ IG, chưa viết caption riêng cho FB · 0 x 1-min video views → hook 3 giây chưa đủ mạnh · Thiếu text overlay khi xem mute</div></div>
+
+        <div class="sc-cell"><div><div class="sc-dim">Posting Consistency</div><div style="font-size:10px;color:var(--text3)">Frequency, timing, gaps, scheduling system</div></div></div>
+        <div class="sc-cell"><span class="sts sts-w">Needs Work</span><div style="font-size:10px;color:var(--amber);margin-top:4px">→ 1.5 Reels/tuần vs target 3 · Chưa cố định timing (đang post 10am–9pm ngẫu nhiên) · Jun 8 batch 2 posts/ngày → cannibalization reach</div></div>
+        <div class="sc-cell"><span class="sts sts-w">Needs Work</span><div style="font-size:10px;color:var(--amber);margin-top:4px">→ Jun 8 post 3 lần/ngày = giảm reach mỗi post · Chưa có lịch đăng cố định · Chưa tận dụng evening peak (9pm)</div></div>
+
+        <div class="sc-cell"><div><div class="sc-dim">Engagement Health</div><div style="font-size:10px;color:var(--text3)">Comment replies, DM, outbound, CTAs</div></div></div>
+        <div class="sc-cell"><span class="sts sts-w">Needs Work</span><div style="font-size:10px;color:var(--amber);margin-top:4px">→ Bio CTR chỉ 5.8% (target 12%) · Chưa có CTA cụ thể trong caption · Stories sau feed post chưa được dùng để drive link taps</div></div>
+        <div class="sc-cell"><span class="sts sts-g">Strong</span><div style="font-size:10px;color:var(--text3);margin-top:4px">Response time 15 phút (đạt &lt;20 phút target) · 72.73% response rate · Followers engage 62.7% interactions</div></div>
+
+        <div class="sc-cell"><div><div class="sc-dim">Growth Signals</div><div style="font-size:10px;color:var(--text3)">Follower trend, top content patterns, discovery</div></div></div>
+        <div class="sc-cell"><span class="sts sts-g">Strong</span><div style="font-size:10px;color:var(--text3);margin-top:4px">+417% followers · Reel breakout pattern rõ · 84% reach từ non-followers = discovery mạnh</div></div>
+        <div class="sc-cell"><span class="sts sts-g">Strong</span><div style="font-size:10px;color:var(--text3);margin-top:4px">+262% followers · Reels = top traffic driver 35.6% · 92.5% views từ non-followers</div></div>
+      </div>
+      <div style="padding:12px 14px;background:var(--bg2);font-size:11px;color:var(--text3);border-top:1px solid var(--border)">
+        Instagram: <strong style="color:var(--green)">3 Strong</strong> · <strong style="color:var(--amber)">2 Needs Work</strong> &nbsp;|&nbsp;
+        Facebook: <strong style="color:var(--green)">2 Strong</strong> · <strong style="color:var(--amber)">3 Needs Work</strong> &nbsp;|&nbsp;
+        Priority fix: Posting Consistency (cả hai) · CTA / Engagement Health (IG)
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 BRAND-ALIGNED ACTIONS -->
+  <div class="sec">
+    <div class="sec-title">3 Thay đổi cụ thể để hit growth goal — Brand-aligned, theo "Subtly Bold"</div>
+
+    <div class="act">
+      <div class="act-num">1</div>
+      <div>
+        <div class="act-title">Reel 3 lần/tuần theo format "design observation" — không phải tutorial</div>
+        <div class="act-body">Jun 1 Reel (logo reveal) đạt 10.1K views với 24 followers = reach/follower 421×. Format không phải hướng dẫn — mà là <em>quan sát</em>: close-up macro → một câu nhận xét về thiết kế → material → DM CTA calm. Ví dụ: <em>"Rotate ORB Ring — it reads differently at every angle. Bạc S925 · moissanite ×1. DM để hỏi size."</em> 8–15 giây, ánh sáng tự nhiên. Không cần voiceover. Đây là "Observant" voice per brand guide — notices what others skip. <strong>Cố định thứ 2 · thứ 4 · thứ 6, đăng 5:30–6am hoặc 9pm</strong> (peak activity window từ data).</div>
+        <div class="act-metric">↑ Ước tính +30K views/tháng → +40–50% DM inquiries từ discovery</div>
+      </div>
+    </div>
+
+    <div class="act">
+      <div class="act-num">2</div>
+      <div>
+        <div class="act-title">Thêm hard CTA cụ thể vào cuối mỗi caption — không phải "link in bio"</div>
+        <div class="act-body">Hiện tại: 1,100 profile visits → 64 link taps = 5.8% CTR. Benchmark: 12–18%. Gap = ~70 lượt click bị miss mỗi tháng. Fix theo brand voice (direct, không urgency giả): thêm dòng cuối mỗi caption — <em>"DM 'ORB' để confirm size và order."</em> — Đồng thời first comment của mỗi feed post: giá + size info + đường DM. Per brand rule: <strong>"Price and material are never hidden"</strong> — đây là lợi thế cạnh tranh khi cả segment đang dùng "Ib for price." <strong>Stories sau mỗi post feed</strong> với swipe-up đến beacons.ai — đây là touchpoint bị bỏ trống hoàn toàn.</div>
+        <div class="act-metric">↑ Bio CTR từ 5.8% → 12% = +2× link conversions → ước tính +4–6 orders/tháng</div>
+      </div>
+    </div>
+
+    <div class="act">
+      <div class="act-num">3</div>
+      <div>
+        <div class="act-title">2 carousel "Silver Stories" / tháng — save-worthy material education</div>
+        <div class="act-body">Save rate hiện tại ~0.3% (dưới floor 0.5%). Mỗi save = purchase intent signal mạnh nhất trên IG — benchmark: ~1 DM inquiry per 5 saves. Target: save rate lên 1.0% = 3× tăng save volume. Format: carousel 4–6 slides, tone expert + honest, per brand rule "Authentic — honest materials." Ví dụ: <em>"Tại sao BABONG chọn 925 solid silver — không phải silver-plated"</em> · <em>"Cách đeo và bảo quản nhẫn bạc đúng cách."</em> Đây là Pillar 5 "Silver Stories" đã được define — cần activate. <strong>Không cần photoshoot mới</strong> — text-heavy slides với macro shot từ library hiện tại. Loại content này build authority, differentiate từ đối thủ, và giữ brand voice intellectual theo đúng positioning.</div>
+        <div class="act-metric">↑ Save rate 0.3% → 1.0% = ước tính +12–18 DM inquiries/tháng từ save intent</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /panel-all -->
+
+
+<!-- ═══════════════════ INSTAGRAM ═══════════════════ -->
+<div id="panel-ig" class="panel">
+
+  <!-- EXEC SUMMARY -->
+  <div class="exec">
+    <div class="exec-title">Executive Summary · Instagram @babong.vn · Jun 2026</div>
+    <div class="exec-body">BABONG ra mắt Jun 1 từ 24 followers. Sau 14 ngày, account đạt <strong>123 followers</strong> (+412%), tổng <strong>21,152 views</strong> và <strong>452 interactions</strong>. Jun 1 Reel (logo reveal) là outlier breakout: 10.1K organic views, 26 saves, 19 shares — signal mạnh nhất về content resonance. 84% views đến từ non-followers — organic discovery đang hoạt động tốt. Gap chính: bio CTR chỉ 5.8% (64/1,100 visits) và tần suất Reel còn thấp hơn target.</div>
+    <div class="exec-stats">
+      <div class="exec-stat"><div class="val">123</div><div class="lbl">Followers · +412%</div></div>
+      <div class="exec-stat"><div class="val">21.1K</div><div class="lbl">Views · 30 ngày</div></div>
+      <div class="exec-stat"><div class="val">452</div><div class="lbl">Interactions</div></div>
+      <div class="exec-stat"><div class="val">1,100</div><div class="lbl">Profile Visits</div></div>
+    </div>
+  </div>
+
+  <!-- WEEK SELECTOR -->
+  <div class="sec">
+    <div class="sec-title">Phân tích theo tuần — chọn để đối chiếu</div>
+    <div class="wk-tabs">
+      <button class="wk-btn active" onclick="setWk('ig','w1',this)">Tuần 1 · 1–7 Jun</button>
+      <button class="wk-btn" onclick="setWk('ig','w2',this)">Tuần 2 · 8–14 Jun</button>
+      <button class="wk-btn" onclick="setWk('ig','cmp',this)">So sánh W1 vs W2</button>
+    </div>
+
+    <!-- W1 -->
+    <div id="ig-w1" class="wk-panel active">
+      <div class="g4">
+        <div class="card sm"><div class="card-lbl">Posts đăng</div><div class="card-val" style="font-size:22px">4</div><div class="card-sub">Jun 1 · 3 · 5 · 7 · Pre-launch + Drop prep</div></div>
+        <div class="card sm"><div class="card-lbl">Tổng Views</div><div class="card-val" style="font-size:22px">16,959</div><div class="card-sub">10.1K + 5.4K + 764 + 695</div></div>
+        <div class="card sm"><div class="card-lbl">Interactions</div><div class="card-val" style="font-size:22px">252</div><div class="card-sub">137 + 46 + 35 + 34</div></div>
+        <div class="card sm"><div class="card-lbl">Followers gained</div><div class="card-val" style="font-size:22px">~80</div><div class="card-sub">Từ 24 → ~104</div></div>
+      </div>
+      <div class="g4" style="margin-top:10px">
+        <div class="card sm"><div class="card-lbl">Profile Visits (est.)</div><div class="card-val" style="font-size:22px">~800</div><div class="card-sub">Phần lớn từ Jun 1 Reel 10.1K views</div></div>
+        <div class="card sm"><div class="card-lbl">DM Conversations</div><div class="card-val" style="font-size:22px">~8</div><div class="card-sub">Ước tính từ tổng 15 DMs (Day 14)</div></div>
+        <div class="card sm"><div class="card-lbl">Avg ER (views-based)</div><div class="card-val" style="font-size:22px">1.49%</div><div class="card-sub">252 / 16,959 views</div></div>
+        <div class="card sm"><div class="card-lbl">Top Post</div><div style="font-size:12px;color:var(--text);margin:4px 0">BABONG Logo Reveal</div><div class="card-sub">10.1K · 26 saves · 19 shares · Jun 1</div></div>
+      </div>
+    </div>
+
+    <!-- W2 -->
+    <div id="ig-w2" class="wk-panel">
+      <div class="g4">
+        <div class="card sm"><div class="card-lbl">Posts đăng</div><div class="card-val" style="font-size:22px">4</div><div class="card-sub">Jun 8 (×2) · Jun 10 Reel · Jun 14 Reel</div></div>
+        <div class="card sm"><div class="card-lbl">Tổng Views</div><div class="card-val" style="font-size:22px">3,073</div><div class="card-sub">1.3K + 654 + 639 + 480</div></div>
+        <div class="card sm"><div class="card-lbl">Interactions</div><div class="card-val" style="font-size:22px">~80</div><div class="card-sub">30 + 23 + est. 27</div></div>
+        <div class="card sm"><div class="card-lbl">Followers gained</div><div class="card-val" style="font-size:22px">~20</div><div class="card-sub">~104 → 124 · Chậm hơn W1</div></div>
+      </div>
+      <div class="g4" style="margin-top:10px">
+        <div class="card sm"><div class="card-lbl">Profile Visits (est.)</div><div class="card-val" style="font-size:22px">~300</div><div class="card-sub">Từ post-launch content</div></div>
+        <div class="card sm"><div class="card-lbl">DM Conversations</div><div class="card-val" style="font-size:22px">~7</div><div class="card-sub">Linh Chít · Ashley Ngx · NgOc Hipz + others</div></div>
+        <div class="card sm"><div class="card-lbl">Avg ER (views-based)</div><div class="card-val" style="font-size:22px">2.60%</div><div class="card-sub">80 / 3,073 · Cao hơn W1!</div></div>
+        <div class="card sm"><div class="card-lbl">Top Post</div><div style="font-size:12px;color:var(--text);margin:4px 0">Styling ORB & TRIO</div><div class="card-sub">1.3K views · Reel · Jun 10</div></div>
+      </div>
+    </div>
+
+    <!-- COMPARE -->
+    <div id="ig-cmp" class="wk-panel">
+      <div class="card" style="padding:0;overflow:hidden">
+        <table class="tbl">
+          <thead><tr><th>Chỉ số</th><th>Tuần 1 (1–7 Jun)</th><th>Tuần 2 (8–14 Jun)</th><th>Delta</th></tr></thead>
+          <tbody>
+            <tr><td class="tv">Posts</td><td>4</td><td>3</td><td class="dn">↓ 1 post</td></tr>
+            <tr><td class="tv">Views tổng</td><td>~16,800</td><td>~2,600</td><td class="dn">↓ 84.5% — mất breakout Reel</td></tr>
+            <tr><td class="tv">Interactions</td><td>250</td><td>~90</td><td class="dn">↓ 64%</td></tr>
+            <tr><td class="tv">Post mạnh nhất</td><td>10.1K (Reel)</td><td>1.3K (Reel)</td><td class="warn-c">↓ 87% — cần Reel mạnh hơn</td></tr>
+            <tr><td class="tv">Followers gained</td><td>~80</td><td>~19</td><td class="dn">↓ 76% — velocity giảm</td></tr>
+            <tr><td class="tv">ER (views-based)</td><td>1.39%</td><td>3.46%</td><td class="up">↑ Audience W2 engage hơn</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ins warn" style="margin-top:10px">
+        <div class="ins-tag">⚠ Quan sát chính</div>
+        <div class="ins-body"><strong>Views giảm 84.5% từ W1 sang W2</strong> — không phải vì content kém, mà vì không có breakout Reel nào tương đương Jun 1. W1 bị dominated bởi 1 outlier post (10.1K). W2 ER cao hơn (3.46% vs 1.39%) — audience đang engage tốt hơn, chỉ thiếu reach. Fix: cần Reel "hook" mạnh đầu W3.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONVERSATIONS / ENGAGEMENT / VISITS -->
+  <div class="sec">
+    <div class="sec-title">Messages · Conversations · Visits · Engagement (14 ngày)</div>
+    <div class="g4">
+      <div class="card sm">
+        <div class="card-lbl">DM Conversations (IG)</div>
+        <div class="card-val" style="font-size:22px">15</div>
+        <div class="card-sub">Primary inbox · 0 General · 0 Requests</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:6px">Linh Chít · Thanh Hiếu · Phuong Anhh · Van Trag · Ashley Ngx · Ngoc Phan · dlselmore · Phan Ngọc Kim Ngân · Mêman Archives · NgOc Hipz · Ho Nguyen · Khai Hoang · __nhivu__ · Linh Phuong Nguyen · Châu Ngọc</div>
+      </div>
+      <div class="card sm">
+        <div class="card-lbl">Profile Visits</div>
+        <div class="card-val" style="font-size:22px">1,100</div>
+        <div class="card-sub">Từ posts, Reels, Stories (30d)</div>
+        <div style="font-size:10px;color:var(--red);margin-top:6px">Link taps: 64 · CTR 5.8% (target 12%+)</div>
+      </div>
+      <div class="card sm">
+        <div class="card-lbl">Accounts Reached / Engaged</div>
+        <div class="card-val" style="font-size:22px">9,404</div>
+        <div class="card-sub">Engaged: 177 · ER: 1.88%</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:6px">84.2% non-followers — discovery mạnh</div>
+      </div>
+      <div class="card sm">
+        <div class="card-lbl">DM → Order estimate</div>
+        <div class="card-val" style="font-size:22px">~3</div>
+        <div class="card-sub">15 DMs × 20% CVR target</div>
+        <div style="font-size:10px;color:var(--amber);margin-top:6px">⚡ Response target: &lt;20 phút — cần tracking</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIENCE DEMOGRAPHICS -->
+  <div class="sec">
+    <div class="sec-title">Audience Demographics — Lifetime · Instagram</div>
+    <div class="g3">
+      <div class="card">
+        <div class="card-lbl">Active Times — Thứ 2 (Most Active Day)</div>
+        <div style="margin-top:8px">
+          <div class="cmp-row"><div class="cmp-lbl">6am ★ Peak</div><div class="cmp-track"><div class="cmp-fill" style="width:100%;background:var(--wood)"></div></div><div class="cmp-val">16</div></div>
+          <div class="cmp-row"><div class="cmp-lbl">12am / 3am</div><div class="cmp-track"><div class="cmp-fill" style="width:87.5%;background:var(--wood2)"></div></div><div class="cmp-val">14</div></div>
+          <div class="cmp-row"><div class="cmp-lbl">9pm</div><div class="cmp-track"><div class="cmp-fill" style="width:81%;background:var(--wood2)"></div></div><div class="cmp-val">13</div></div>
+          <div class="cmp-row"><div class="cmp-lbl">6pm</div><div class="cmp-track"><div class="cmp-fill" style="width:75%;background:var(--text4)"></div></div><div class="cmp-val">12</div></div>
+          <div class="cmp-row"><div class="cmp-lbl">9am</div><div class="cmp-track"><div class="cmp-fill" style="width:56%;background:var(--text4)"></div></div><div class="cmp-val">9</div></div>
+          <div class="cmp-row"><div class="cmp-lbl">3pm</div><div class="cmp-track"><div class="cmp-fill" style="width:37%;background:var(--border2)"></div></div><div class="cmp-val">6</div></div>
+          <div class="cmp-row"><div class="cmp-lbl">12pm</div><div class="cmp-track"><div class="cmp-fill" style="width:12%;background:var(--border2)"></div></div><div class="cmp-val">2</div></div>
+        </div>
+        <div class="divider"></div>
+        <div style="font-size:11px;color:var(--text2)">→ <strong>Đăng Reels: 5:30am hoặc 8:30pm thứ Hai</strong> để catch cả 2 peak windows.<br>Tránh đăng 10am–5pm (activity thấp nhất).</div>
+      </div>
+      <div class="card">
+        <div class="card-lbl">Followers vs Non-followers</div>
+        <div style="position:relative;height:150px;"><canvas id="igAudMix"></canvas></div>
+        <div style="margin-top:10px;">
+          <div class="cmp-row"><div class="cmp-lbl">Non-followers (Views)</div><div class="cmp-track"><div class="cmp-fill" style="width:84.2%;background:var(--ig)"></div></div><div class="cmp-val">84.2%</div></div>
+          <div class="cmp-row"><div class="cmp-lbl">Followers (Views)</div><div class="cmp-track"><div class="cmp-fill" style="width:15.8%;background:var(--wood)"></div></div><div class="cmp-val">15.8%</div></div>
+          <div class="cmp-row"><div class="cmp-lbl">Followers (Interactions)</div><div class="cmp-track"><div class="cmp-fill" style="width:58.8%;background:var(--wood2)"></div></div><div class="cmp-val">58.8%</div></div>
+        </div>
+        <div style="font-size:10px;color:var(--text3);margin-top:6px">Followers chiếm 15.8% views nhưng 58.8% interactions — community chất lượng cao.</div>
+      </div>
+      <div class="card">
+        <div class="card-lbl">Geographic / Source (inferred từ paid data)</div>
+        <div style="margin-top:10px;">
+          <div class="cmp-row"><div class="cmp-lbl">Vietnam</div><div class="cmp-track"><div class="cmp-fill" style="width:100%;background:var(--text)"></div></div><div class="cmp-val">~95%</div></div>
+          <div class="cmp-row"><div class="cmp-lbl">International</div><div class="cmp-track"><div class="cmp-fill" style="width:5%;background:var(--text4)"></div></div><div class="cmp-val">~5%</div></div>
+        </div>
+        <div class="divider"></div>
+        <div class="card-lbl" style="margin-top:8px">Bilingual Audience Signal</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:6px">Comments từ First Reel: "cant waittttt", "I smell smoke 🔥🔥🔥" — bilingual Gen Z audience đang respond. Consistent với ICP Secondary (Mai, 23, Hà Nội) — TikTok energy, culturally fluent.</div>
+        <div class="divider"></div>
+        <div class="card-lbl">Target ICP Match</div>
+        <div style="font-size:12px;color:var(--green);margin-top:4px">✦ Audience phản ứng khớp với ICP: Thảo (29, HCMC) + Mai (23, Hà Nội)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST PERFORMANCE -->
+  <div class="sec">
+    <div class="sec-title">Post Performance — All Posts Ranked · Instagram (Jun 2026)</div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <table class="post-tbl">
+        <thead><tr>
+          <th style="width:24px">#</th>
+          <th>Caption (dòng đầu) · Type · Date</th>
+          <th class="r">Views</th>
+          <th class="r">Reach</th>
+          <th class="r">ER%</th>
+          <th class="r">Likes</th>
+          <th class="r">Saves</th>
+          <th class="r">Cmt</th>
+          <th class="r">Share</th>
+          <th>Nhận xét</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><div class="post-rank">1</div></td>
+            <td>
+              <div class="post-title">"COMING SOON" — BABONG Logo Reveal</div>
+              <div class="post-meta">Jun 1 · <span class="type-pill tp-reel">Reel</span></div>
+              <div class="post-obs">Breakout post. 96.3% non-followers. Saves 26 + Shares 19 = 45 purchase-intent signals mạnh nhất. Reel format + mystery hook → viral trigger.</div>
+            </td>
+            <td class="r tv">10,100</td>
+            <td class="r">11,737</td>
+            <td class="r tv">1.36%</td>
+            <td class="r">76</td>
+            <td class="r" style="color:var(--wood)"><strong>26</strong> 🔖</td>
+            <td class="r">6</td>
+            <td class="r">19</td>
+            <td><a href="https://www.instagram.com/babong.vn/" class="post-link" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td><div class="post-rank">2</div></td>
+            <td>
+              <div class="post-title">"A finishing touch that moves with you."</div>
+              <div class="post-meta">Jun 3 · <span class="type-pill tp-carousel">Carousel</span> · About Us</div>
+              <div class="post-obs">5.4K views = 2nd highest. Caption violates brand rule — "finishing touch" là generic adjective. Cần rewrite thành product observation cụ thể.</div>
+            </td>
+            <td class="r tv">5,400</td>
+            <td class="r">—</td>
+            <td class="r">0.85%</td>
+            <td class="r">—</td>
+            <td class="r">—</td>
+            <td class="r">—</td>
+            <td class="r">—</td>
+            <td><a href="https://www.instagram.com/babong.vn/" class="post-link" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td><div class="post-rank">3</div></td>
+            <td>
+              <div class="post-title">"Styling ORB & TRIO Ring set"</div>
+              <div class="post-meta">Jun 10 · <span class="type-pill tp-reel">Reel</span></div>
+              <div class="post-obs">Best Reel W2. Styling demo format hoạt động tốt. ER 2.31% = audience W2 engage sâu hơn. Cần design observation hook trong 3 giây đầu.</div>
+            </td>
+            <td class="r tv">1,300</td>
+            <td class="r">—</td>
+            <td class="r">2.31%</td>
+            <td class="r">—</td>
+            <td class="r">—</td>
+            <td class="r">—</td>
+            <td class="r">—</td>
+            <td><a href="https://www.instagram.com/babong.vn/" class="post-link" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td><div class="post-rank">4</div></td>
+            <td>
+              <div class="post-title">"First Drop — Available at 8th June!"</div>
+              <div class="post-meta">Jun 5 · <span class="type-pill tp-post">Post</span> · Launch Announcement</div>
+              <div class="post-obs">Saves 17 = 2.22% save rate — cao nhất toàn account! Audience lưu để quay lại mua. "Drop time ở đầu" = đúng brand rule. Nhân rộng format này.</div>
+            </td>
+            <td class="r tv">764</td>
+            <td class="r">314</td>
+            <td class="r tv">4.58%</td>
+            <td class="r">18</td>
+            <td class="r" style="color:var(--wood)"><strong>17</strong> 🔖</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a href="https://www.instagram.com/babong.vn/" class="post-link" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td><div class="post-rank">5</div></td>
+            <td>
+              <div class="post-title">Editorial · Tay đeo nhẫn ORB — Jun 7</div>
+              <div class="post-meta">Jun 7 · <span class="type-pill tp-carousel">Carousel</span></div>
+              <div class="post-obs">6 comments thật = engagement chất lượng. ER 4.89% cao nhất account. Carousel format + editorial photography resonates tốt với follower base.</div>
+            </td>
+            <td class="r tv">695</td>
+            <td class="r">240</td>
+            <td class="r tv">4.89%</td>
+            <td class="r">19</td>
+            <td class="r">6</td>
+            <td class="r">6</td>
+            <td class="r">3</td>
+            <td><a href="https://www.instagram.com/babong.vn/" class="post-link" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td><div class="post-rank">6</div></td>
+            <td>
+              <div class="post-title">ORB Ring — Product detail shot</div>
+              <div class="post-meta">Jun 8 · <span class="type-pill tp-post">Post</span> · Launch day</div>
+              <div class="post-obs">654 views. ER 3.51%. Followers 68% interactions — engaged audience. Launch day batch posting (2 posts/ngày) làm giảm reach tiềm năng.</div>
+            </td>
+            <td class="r tv">654</td>
+            <td class="r">242</td>
+            <td class="r tv">3.51%</td>
+            <td class="r">18</td>
+            <td class="r">2</td>
+            <td class="r">2</td>
+            <td class="r">1</td>
+            <td><a href="https://www.instagram.com/babong.vn/" class="post-link" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td><div class="post-rank">7</div></td>
+            <td>
+              <div class="post-title">Reel — Close-up tay ORB Ring</div>
+              <div class="post-meta">Jun 14 · <span class="type-pill tp-reel">Reel</span></div>
+              <div class="post-obs">639 views. Mới đăng, đang tích lũy. Macro close-up = đúng format Reel hiệu quả. Data sẽ tăng trong 48–72 giờ tới.</div>
+            </td>
+            <td class="r tv">639</td>
+            <td class="r">—</td>
+            <td class="r">—</td>
+            <td class="r">—</td>
+            <td class="r">—</td>
+            <td class="r">—</td>
+            <td class="r">—</td>
+            <td><a href="https://www.instagram.com/babong.vn/" class="post-link" target="_blank">↗</a></td>
+          </tr>
+          <tr>
+            <td><div class="post-rank">8</div></td>
+            <td>
+              <div class="post-title">TRIO Ring — Carousel product</div>
+              <div class="post-meta">Jun 8 · <span class="type-pill tp-carousel">Carousel</span></div>
+              <div class="post-obs">480 views. Launch day post thứ 2 — batch posting cannibalized reach. Riêng biệt sẽ được ~700–900 views dựa trên pattern.</div>
+            </td>
+            <td class="r tv">480</td>
+            <td class="r">—</td>
+            <td class="r">—</td>
+            <td class="r">—</td>
+            <td class="r">—</td>
+            <td class="r">—</td>
+            <td class="r">—</td>
+            <td><a href="https://www.instagram.com/babong.vn/" class="post-link" target="_blank">↗</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- COMMENT FEED -->
+  <div class="sec">
+    <div class="sec-title">Comment Feed — Real Comments từ Jun 1 Reel (Breakout Post)</div>
+    <div class="card">
+      <div class="cmt">
+        <div class="cmt-avatar">A</div>
+        <div class="cmt-body">
+          <div class="cmt-user">@user_1</div>
+          <div class="cmt-text">cant waittttt</div>
+          <div class="cmt-meta">Jun 1 · IG Reel · 10.1K views</div>
+          <div class="cmt-insight">→ Bilingual Gen Z hype — high anticipation, English-first expression</div>
+        </div>
+      </div>
+      <div class="cmt">
+        <div class="cmt-avatar">B</div>
+        <div class="cmt-body">
+          <div class="cmt-user">@user_2</div>
+          <div class="cmt-text">háo hức qá</div>
+          <div class="cmt-meta">Jun 1 · Vietnamese expression</div>
+          <div class="cmt-insight">→ Vietnamese-first audience — emotionally resonating với launch energy</div>
+        </div>
+      </div>
+      <div class="cmt">
+        <div class="cmt-avatar">C</div>
+        <div class="cmt-body">
+          <div class="cmt-user">@user_3</div>
+          <div class="cmt-text">I smell smoke. Who's cooking 🔥🔥🔥</div>
+          <div class="cmt-meta">Jun 1 · English · Gen Z slang</div>
+          <div class="cmt-insight">→ Brand được coi là "hot" từ post đầu tiên. Signal word-of-mouth mạnh.</div>
+        </div>
+      </div>
+      <div class="cmt">
+        <div class="cmt-avatar">D</div>
+        <div class="cmt-body">
+          <div class="cmt-user">@user_4</div>
+          <div class="cmt-text">❤️‍🔥❤️‍🔥❤️‍🔥❤️‍🔥 wow</div>
+          <div class="cmt-meta">Jun 1 · Emoji-heavy emotional reaction</div>
+          <div class="cmt-insight">→ Visual-first audience: aesthetic đang work.</div>
+        </div>
+      </div>
+      <div class="cmt">
+        <div class="cmt-avatar">E</div>
+        <div class="cmt-body">
+          <div class="cmt-user">@user_5</div>
+          <div class="cmt-text">Nhẫn tâm</div>
+          <div class="cmt-meta">Jun 1 · Vietnamese wordplay</div>
+          <div class="cmt-insight">→ Audience hiểu brand concept ngay: "nhẫn" (ring) + "tâm" (heart/meaning). Đây là strongest comment — cultural alignment sâu.</div>
+        </div>
+      </div>
+      <div class="cmt">
+        <div class="cmt-avatar">F</div>
+        <div class="cmt-body">
+          <div class="cmt-user">@user_6</div>
+          <div class="cmt-text">🙀🙀</div>
+          <div class="cmt-meta">Jun 1 · Surprise + delight</div>
+          <div class="cmt-insight">→ Unexpected visual detail tạo surprise reaction — đây là signal để replicate.</div>
+        </div>
+      </div>
+      <div style="margin-top:12px;padding:10px;background:var(--bg2);border-radius:4px;font-size:11px;color:var(--text3)">
+        <strong style="color:var(--text2)">Tổng: 6 comments / 10 likes trên Jun 1 Reel (pre-follow window)</strong> — Engagement rate 19.6% (based on views lúc đó = 51). Comments đến từ bilingual Gen Z, culturally fluent, emotionally engaged. Không có comment tiêu cực. Audience quality rất cao.
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 INSIGHTS + 3 RECS -->
+  <div class="sec">
+    <div class="sec-title">3 Insights · 3 Recommendations — Instagram</div>
+    <div class="g2">
+      <div>
+        <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:10px">Insights</div>
+        <div class="ins good">
+          <div class="ins-tag">✦ Insight 1 · Reel là growth engine duy nhất hiện tại</div>
+          <div class="ins-body">Jun 1 Reel = 10.1K views; trung bình Posts = ~680 views = Reel outperform <strong>14.9×</strong>. Toàn bộ follower growth và profile visits đến từ 2 Reels (Jun 1 + Jun 10). Posts/Carousels contribute interactions cao hơn theo % nhưng reach thấp hơn nhiều.</div>
+        </div>
+        <div class="ins warn">
+          <div class="ins-tag">⚠ Insight 2 · Bio link là revenue leak lớn nhất</div>
+          <div class="ins-body"><strong>1,100 profile visits → 64 link taps = 5.8% CTR.</strong> Benchmark 12–18%. Mỗi tháng đang bỏ miss ~65–130 potential link taps. Với 5% purchase CVR từ link = 3–6 orders/tháng đang bị bỏ trống hoàn toàn do không có CTA đủ mạnh.</div>
+        </div>
+        <div class="ins">
+          <div class="ins-tag">→ Insight 3 · W2 ER cao hơn W1 dù views thấp hơn</div>
+          <div class="ins-body">W2 ER 3.46% vs W1 1.39% — followers đang <strong>engage nhiều hơn theo tỉ lệ</strong> khi account ổn định. Signal: community đang được build. Cần duy trì posting cadence để không mất momentum này.</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:10px">Recommendations</div>
+        <div class="ins good">
+          <div class="ins-tag">Rec 1 · 3 Reels/tuần với "design observation" hook</div>
+          <div class="ins-body">Replicate format Jun 1: macro close-up → <em>một câu nhận xét cụ thể về thiết kế</em> → material → DM CTA. <strong>Đăng thứ 2 / thứ 4 / thứ 6 lúc 5:30–6am</strong> (peak window từ data). Tránh voiceover — text overlay đủ. 8–15 giây.</div>
+        </div>
+        <div class="ins warn">
+          <div class="ins-tag">Rec 2 · Thêm DM CTA cụ thể vào mỗi caption</div>
+          <div class="ins-body">Cuối mỗi caption: <em>"DM 'ORB' để hỏi size và đặt hàng."</em> First comment = price range + size note + DM path. Stories sau mỗi feed post với link sticker đến beacons.ai. Không cần thay đổi brand voice — direct và calm là đúng positioning.</div>
+        </div>
+        <div class="ins">
+          <div class="ins-tag">Rec 3 · Pin Jun 1 Reel và tạo Story Highlight "First Drop"</div>
+          <div class="ins-body">Jun 1 Reel có 6 comments thật và 26 saves = tốt nhất để làm social proof. <strong>Pin lên đầu grid + thêm vào Highlight "First Drop."</strong> New visitors sẽ thấy ngay momentum. Highlight thứ 3 "Our Policy" cần bổ sung price range và size guide rõ hơn.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /panel-ig -->
+
+
+<!-- ═══════════════════ FACEBOOK ═══════════════════ -->
+<div id="panel-fb" class="panel">
+
+  <div class="exec">
+    <div class="exec-title">Executive Summary · Facebook Babong · Jun 2026</div>
+    <div class="exec-body">Facebook page tăng từ 32 lên <strong>116 followers (+262%)</strong> trong 14 ngày. Tổng <strong>33,094 views</strong> và <strong>1,134 engagement</strong> trong 28 ngày — tăng 100% so với kỳ trước. Audience demographics khớp hoàn hảo với ICP: <strong>55.9% ở độ tuổi 25–34</strong>, Vietnam 100%, Hà Nội 55.5% + HCMC 32.9%. Điểm đặc biệt: <strong>62.7% interactions đến từ followers</strong> — audience trung thành. Gap: content đang được cross-post từ IG, chưa có FB-native strategy.</div>
+    <div class="exec-stats">
+      <div class="exec-stat"><div class="val">116</div><div class="lbl">Followers · +262%</div></div>
+      <div class="exec-stat"><div class="val">33K</div><div class="lbl">Views · 28 ngày</div></div>
+      <div class="exec-stat"><div class="val">1,134</div><div class="lbl">Engagement · +100%</div></div>
+      <div class="exec-stat"><div class="val">55.9%</div><div class="lbl">Audience 25–34</div></div>
+    </div>
+  </div>
+
+  <!-- WEEK SELECTOR FB -->
+  <div class="sec">
+    <div class="sec-title">Phân tích theo tuần — chọn để đối chiếu</div>
+    <div class="wk-tabs">
+      <button class="wk-btn active" onclick="setWk('fb','w1',this)">Tuần 1 · 1–7 Jun</button>
+      <button class="wk-btn" onclick="setWk('fb','w2',this)">Tuần 2 · 8–14 Jun</button>
+      <button class="wk-btn" onclick="setWk('fb','cmp',this)">So sánh W1 vs W2</button>
+    </div>
+
+    <div id="fb-w1" class="wk-panel active">
+      <div class="g4">
+        <div class="card sm"><div class="card-lbl">Posts đăng</div><div class="card-val" style="font-size:22px">~2</div><div class="card-sub">Pre-launch · FB còn thấp</div></div>
+        <div class="card sm"><div class="card-lbl">Views (est.)</div><div class="card-val" style="font-size:22px">~2,000</div><div class="card-sub">Từ chart trend tăng từ 1 Jun</div></div>
+        <div class="card sm"><div class="card-lbl">Followers gained</div><div class="card-val" style="font-size:22px">~50</div><div class="card-sub">32 → ~82</div></div>
+        <div class="card sm"><div class="card-lbl">Engagement</div><div class="card-val" style="font-size:22px">~200</div><div class="card-sub">Estimate từ 28d total 1,134</div></div>
+      </div>
+      <div class="g4" style="margin-top:10px">
+        <div class="card sm"><div class="card-lbl">Profile Visits</div><div class="card-val" style="font-size:22px">—</div><div class="card-sub">FB không tracking per-week</div></div>
+        <div class="card sm"><div class="card-lbl">DM Conversations</div><div class="card-val" style="font-size:22px">~4</div><div class="card-sub">Từ tổng 11 DMs (28d)</div></div>
+        <div class="card sm"><div class="card-lbl">Avg ER</div><div class="card-val" style="font-size:22px">~1.5%</div><div class="card-sub">Estimate pre-launch</div></div>
+        <div class="card sm"><div class="card-lbl">Top Post</div><div style="font-size:12px;color:var(--text);margin:4px 0">Pre-launch content</div><div class="card-sub">Data chưa đủ chi tiết</div></div>
+      </div>
+    </div>
+
+    <div id="fb-w2" class="wk-panel">
+      <div class="g4">
+        <div class="card sm"><div class="card-lbl">Posts đăng</div><div class="card-val" style="font-size:22px">7</div><div class="card-sub">Jun 8 (×3) · Jun 10 · Jun 14 (×3)</div></div>
+        <div class="card sm"><div class="card-lbl">Views tổng</div><div class="card-val" style="font-size:22px">3,347</div><div class="card-sub">727+611+464+718+827</div></div>
+        <div class="card sm"><div class="card-lbl">Followers gained</div><div class="card-val" style="font-size:22px">~34</div><div class="card-sub">~82 → 116</div></div>
+        <div class="card sm"><div class="card-lbl">Engagement (est.)</div><div class="card-val" style="font-size:22px">~900</div><div class="card-sub">Phần lớn từ W2 launch surge</div></div>
+      </div>
+      <div class="g4" style="margin-top:10px">
+        <div class="card sm"><div class="card-lbl">Profile Visits</div><div class="card-val" style="font-size:22px">—</div><div class="card-sub">FB không tracking per-week</div></div>
+        <div class="card sm"><div class="card-lbl">DM Conversations</div><div class="card-val" style="font-size:22px">~7</div><div class="card-sub">Từ tổng 11 DMs (28d)</div></div>
+        <div class="card sm"><div class="card-lbl">Avg ER</div><div class="card-val" style="font-size:22px">3.4%</div><div class="card-sub">W2 post-launch surge</div></div>
+        <div class="card sm"><div class="card-lbl">Top Post</div><div style="font-size:12px;color:var(--text);margin:4px 0">"Stack of the day!"</div><div class="card-sub">827 views · Jun 14 · Reel</div></div>
+      </div>
+    </div>
+
+    <div id="fb-cmp" class="wk-panel">
+      <div class="card" style="padding:0;overflow:hidden">
+        <table class="tbl">
+          <thead><tr><th>Chỉ số</th><th>Tuần 1 (1–7 Jun)</th><th>Tuần 2 (8–14 Jun)</th><th>Delta</th></tr></thead>
+          <tbody>
+            <tr><td class="tv">Posts</td><td>~2</td><td>7+</td><td class="up">↑ Tăng mạnh post-launch</td></tr>
+            <tr><td class="tv">Views</td><td>~2,000</td><td>~3,347</td><td class="up">↑ 67% — post-launch surge</td></tr>
+            <tr><td class="tv">Followers gained</td><td>~50</td><td>~34</td><td class="warn-c">↓ Velocity chậm lại — cần content đặc trưng</td></tr>
+            <tr><td class="tv">Top post views</td><td>N/A</td><td>827 (Jun 14)</td><td class="up">↑ Reel vẫn là driver</td></tr>
+            <tr><td class="tv">3-sec video views</td><td>—</td><td>701</td><td class="warn-c">0 x 1-min views — hook cần mạnh hơn</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONVERSATIONS & ENGAGEMENT -->
+  <div class="sec">
+    <div class="sec-title">Messages · Conversations · Engagement (28 ngày — 18 May–14 Jun)</div>
+    <div class="g4">
+      <div class="card sm">
+        <div class="card-lbl">DM Conversations Started</div>
+        <div class="card-val" style="font-size:22px">11</div>
+        <div class="card-sub">↑ +100% từ kỳ trước · 11 new contacts</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:6px">Organic 54.5% · Paid 45.5% · 0 returning contacts</div>
+      </div>
+      <div class="card sm">
+        <div class="card-lbl">⚡ Response Time (FB)</div>
+        <div class="card-val" style="font-size:22px">15<span style="font-size:12px;color:var(--text3)"> phút</span></div>
+        <div class="card-sub up">✓ Đạt target &lt;20 phút</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:6px">Response rate: 72.73% · Orders created: 0</div>
+      </div>
+      <div class="card sm">
+        <div class="card-lbl">Total Engagement</div>
+        <div class="card-val" style="font-size:22px">1,134</div>
+        <div class="card-sub">↑ +100% · Reactions 280 · Shares 24 · Cmts 15</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:6px">Followers 62.7% · Non-followers 37.3%</div>
+      </div>
+      <div class="card sm">
+        <div class="card-lbl">Views (updated)</div>
+        <div class="card-val" style="font-size:22px">35,585</div>
+        <div class="card-sub up">↑ 197,594% · 3-sec views: 853</div>
+        <div style="font-size:10px;color:var(--red);margin-top:6px">1-minute views: 0 → hook cần mạnh hơn</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST PERFORMANCE FB -->
+  <div class="sec">
+    <div class="sec-title">Post Performance — All Posts Ranked · Facebook (Jun 2026)</div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <table class="post-tbl">
+        <thead><tr>
+          <th style="width:24px">#</th>
+          <th>Caption (dòng đầu) · Type · Date</th>
+          <th class="r">Views</th>
+          <th class="r">Reach</th>
+          <th class="r">Eng.</th>
+          <th>Nhận xét</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><div class="post-rank">1</div></td>
+            <td>
+              <div class="post-title">"Stack of the day!" — ORB & TRIO Ring</div>
+              <div class="post-meta">Jun 14 10:30 · <span class="type-pill tp-reel">Reel</span> · Cross-post từ IG</div>
+              <div class="post-obs">Best performer W2. Format "Stack" appeal cao với FB audience 25–34.</div>
+            </td>
+            <td class="r tv">827</td><td class="r">—</td><td class="r">—</td>
+            <td><span class="sts sts-g">Đang tăng</span></td>
+          </tr>
+          <tr>
+            <td><div class="post-rank">2</div></td>
+            <td>
+              <div class="post-title">Post — First Drop launch</div>
+              <div class="post-meta">Jun 8 · <span class="type-pill tp-post">Post</span> · Launch announcement</div>
+              <div class="post-obs">727 views. Launch day surge. Audience FB respond mạnh với First Drop moment.</div>
+            </td>
+            <td class="r tv">727</td><td class="r">—</td><td class="r">—</td>
+            <td><span class="sts sts-g">Tốt</span></td>
+          </tr>
+          <tr>
+            <td><div class="post-rank">3</div></td>
+            <td>
+              <div class="post-title">Post — Jun 10</div>
+              <div class="post-meta">Jun 10 21:31 · <span class="type-pill tp-post">Post</span></div>
+              <div class="post-obs">718 views. Evening post — consistent với FB audience active time.</div>
+            </td>
+            <td class="r tv">718</td><td class="r">—</td><td class="r">—</td>
+            <td><span class="sts sts-g">Tốt</span></td>
+          </tr>
+          <tr>
+            <td><div class="post-rank">4</div></td>
+            <td>
+              <div class="post-title">Post — Jun 8 (11:30)</div>
+              <div class="post-meta">Jun 8 11:30 · <span class="type-pill tp-post">Post</span></div>
+              <div class="post-obs">611 views. Midday post — thấp hơn evening posts. Timing có thể ảnh hưởng.</div>
+            </td>
+            <td class="r tv">611</td><td class="r">—</td><td class="r">—</td>
+            <td><span class="sts sts-w">Bình thường</span></td>
+          </tr>
+          <tr>
+            <td><div class="post-rank">5</div></td>
+            <td>
+              <div class="post-title">Post — Jun 8 (21:30)</div>
+              <div class="post-meta">Jun 8 21:30 · <span class="type-pill tp-post">Post</span></div>
+              <div class="post-obs">464 views. 3 posts cùng ngày 8/6 = cannibalization reach. Tránh batch post.</div>
+            </td>
+            <td class="r tv">464</td><td class="r">—</td><td class="r">—</td>
+            <td><span class="sts sts-w">Thấp do batch</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- AUDIENCE DEMOGRAPHICS FB -->
+  <div class="sec">
+    <div class="sec-title">Audience Demographics — Lifetime · Facebook</div>
+    <div class="g3">
+      <div class="card">
+        <div class="card-lbl">Độ tuổi & giới tính</div>
+        <div class="cmp-row" style="margin-top:10px"><div class="cmp-lbl">25–34 ★ ICP Match</div><div class="cmp-track"><div class="cmp-fill" style="width:55.9%;background:var(--fb)"></div></div><div class="cmp-val">55.9%</div></div>
+        <div class="cmp-row"><div class="cmp-lbl">35–44</div><div class="cmp-track"><div class="cmp-fill" style="width:22.6%;background:var(--wood)"></div></div><div class="cmp-val">22.6%</div></div>
+        <div class="cmp-row"><div class="cmp-lbl">45–54</div><div class="cmp-track"><div class="cmp-fill" style="width:11.7%;background:var(--text4)"></div></div><div class="cmp-val">11.7%</div></div>
+        <div class="cmp-row"><div class="cmp-lbl">18–24</div><div class="cmp-track"><div class="cmp-fill" style="width:9.8%;background:var(--border2)"></div></div><div class="cmp-val">9.8%</div></div>
+        <div style="font-size:10px;color:var(--green);margin-top:8px">✦ 55.9% ở 25–34 = match hoàn hảo ICP Thảo</div>
+      </div>
+      <div class="card">
+        <div class="card-lbl">Thành phố</div>
+        <div class="cmp-row" style="margin-top:10px"><div class="cmp-lbl">Hà Nội</div><div class="cmp-track"><div class="cmp-fill" style="width:55.5%;background:var(--fb)"></div></div><div class="cmp-val">55.5%</div></div>
+        <div class="cmp-row"><div class="cmp-lbl">TP.HCM</div><div class="cmp-track"><div class="cmp-fill" style="width:32.9%;background:var(--wood)"></div></div><div class="cmp-val">32.9%</div></div>
+        <div class="cmp-row"><div class="cmp-lbl">Nha Trang</div><div class="cmp-track"><div class="cmp-fill" style="width:3.1%;background:var(--text4)"></div></div><div class="cmp-val">3.1%</div></div>
+        <div class="cmp-row"><div class="cmp-lbl">Pleiku</div><div class="cmp-track"><div class="cmp-fill" style="width:2%;background:var(--border2)"></div></div><div class="cmp-val">2%</div></div>
+        <div style="font-size:10px;color:var(--text3);margin-top:8px">Vietnam 100%. Hà Nội dominant — cần content resonate với Northern aesthetic.</div>
+      </div>
+      <div class="card">
+        <div class="card-lbl">Traffic Source — Cách tìm thấy content</div>
+        <div class="cmp-row" style="margin-top:10px"><div class="cmp-lbl">Reels</div><div class="cmp-track"><div class="cmp-fill" style="width:35.6%;background:var(--ig)"></div></div><div class="cmp-val">35.6%</div></div>
+        <div class="cmp-row"><div class="cmp-lbl">Other</div><div class="cmp-track"><div class="cmp-fill" style="width:32.4%;background:var(--text4)"></div></div><div class="cmp-val">32.4%</div></div>
+        <div class="cmp-row"><div class="cmp-lbl">Feed</div><div class="cmp-track"><div class="cmp-fill" style="width:28.2%;background:var(--fb)"></div></div><div class="cmp-val">28.2%</div></div>
+        <div class="cmp-row"><div class="cmp-lbl">Your Page</div><div class="cmp-track"><div class="cmp-fill" style="width:3.8%;background:var(--border2)"></div></div><div class="cmp-val">3.8%</div></div>
+        <div class="cmp-row"><div class="cmp-lbl">Stories</div><div class="cmp-track"><div class="cmp-fill" style="width:.1%;background:var(--border2)"></div></div><div class="cmp-val">0.1%</div></div>
+        <div style="font-size:10px;color:var(--amber);margin-top:8px">⚠ Stories chỉ 0.1% — underutilized touchpoint hoàn toàn</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVE TIME FB -->
+  <div class="sec">
+    <div class="sec-title">Active Time · Facebook (inferred từ post performance)</div>
+    <div class="card">
+      <div class="g3" style="gap:16px">
+        <div>
+          <div class="card-lbl">Pattern từ post data</div>
+          <div class="cmp-row" style="margin-top:10px"><div class="cmp-lbl">21:30 (tối)</div><div class="cmp-track"><div class="cmp-fill" style="width:100%;background:var(--wood)"></div></div><div class="cmp-val">Best</div></div>
+          <div class="cmp-row"><div class="cmp-lbl">21:31 (Jun 10)</div><div class="cmp-track"><div class="cmp-fill" style="width:87%;background:var(--wood2)"></div></div><div class="cmp-val">718 views</div></div>
+          <div class="cmp-row"><div class="cmp-lbl">10:30 (sáng)</div><div class="cmp-track"><div class="cmp-fill" style="width:72%;background:var(--text4)"></div></div><div class="cmp-val">827 views</div></div>
+          <div class="cmp-row"><div class="cmp-lbl">11:30 (trưa)</div><div class="cmp-track"><div class="cmp-fill" style="width:54%;background:var(--border2)"></div></div><div class="cmp-val">611 views</div></div>
+        </div>
+        <div>
+          <div class="card-lbl">Ngày hoạt động cao</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:8px;line-height:1.8">
+            <div>• <strong>Jun 14 (Thứ 7)</strong> — 827 views · Best single post W2</div>
+            <div>• <strong>Jun 10 (Thứ 3)</strong> — 718 views · Strong mid-week</div>
+            <div>• <strong>Jun 8 (Thứ 7)</strong> — Launch day surge (multiple posts)</div>
+          </div>
+          <div style="font-size:10px;color:var(--text3);margin-top:8px">→ Pattern: <strong>Cuối tuần + tối weekday</strong> hoạt động tốt nhất trên FB.</div>
+        </div>
+        <div>
+          <div class="card-lbl">Khuyến nghị timing FB</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:8px;line-height:1.8">
+            <div>• <strong>Thứ 7 10:30am</strong> — Morning weekend prime</div>
+            <div>• <strong>Thứ 3 / Thứ 5 9pm</strong> — Evening weekday</div>
+            <div>• Tránh đăng nhiều posts/ngày (cannibalization)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FB 3 INSIGHTS + 3 RECS -->
+  <div class="sec">
+    <div class="sec-title">3 Insights · 3 Recommendations — Facebook</div>
+    <div class="g2">
+      <div>
+        <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:10px">Insights</div>
+        <div class="ins good">
+          <div class="ins-tag">✦ Insight 1 · Audience quality khớp ICP hoàn hảo</div>
+          <div class="ins-body"><strong>55.9% ở 25–34, Vietnam 100%, Hà Nội 55.5%</strong> — đây chính xác là Thảo (ICP Primary). 62.7% interactions từ followers = community engagement cao. FB đang build loyal audience tốt hơn IG về tỉ lệ follower engagement.</div>
+        </div>
+        <div class="ins warn">
+          <div class="ins-tag">⚠ Insight 2 · Zero 1-minute video views</div>
+          <div class="ins-body">701 3-second views nhưng <strong>0 x 1-minute views</strong> — audience scroll qua nhanh. Video hook trong 3 giây đầu không đủ compelling để giữ xem. Cần text overlay visible khi scroll không có âm thanh + hook visual mạnh hơn.</div>
+        </div>
+        <div class="ins">
+          <div class="ins-tag">→ Insight 3 · Cross-posting từ IG đang giảm differentiation</div>
+          <div class="ins-body">Tất cả content hiện tại = cross-post từ IG. FB audience (Hà Nội, 25–44) có thể cần tone/angle khác. <strong>Không cần tạo hoàn toàn mới</strong> — nhưng caption cần viết lại cho FB context.</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:10px">Recommendations</div>
+        <div class="ins good">
+          <div class="ins-tag">Rec 1 · Viết lại caption riêng cho FB — không dùng IG caption</div>
+          <div class="ins-body">IG caption: 2–5 dòng, observational, bilingual. FB caption: có thể dài hơn, thêm context về product (material, size), kết thúc bằng <em>"Nhắn tin BABONG để đặt hàng"</em> thay vì "link in bio." FB audience expect direct conversation hơn IG.</div>
+        </div>
+        <div class="ins warn">
+          <div class="ins-tag">Rec 2 · Thêm text overlay vào Reel FB — hook trong 3 giây</div>
+          <div class="ins-body">Fix zero 1-minute view rate: <strong>3 giây đầu phải có text on screen</strong> khi scroll mute. Ví dụ: <em>"Nhẫn bạc 925 · Thiết kế mở · Đeo được mọi ngày"</em>. Không thay đổi visual — chỉ thêm text layer trước khi cross-post sang FB.</div>
+        </div>
+        <div class="ins">
+          <div class="ins-tag">Rec 3 · 1 post/ngày max — không batch-post</div>
+          <div class="ins-body">Jun 8 có 3 posts cùng ngày → post thấp nhất chỉ 464 views (vs 727 + 611). <strong>Algorithm FB giới hạn reach khi page post nhiều lần/ngày.</strong> Giữ 1 post/ngày, ưu tiên tối weekday và sáng cuối tuần per timing data.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /panel-fb -->
+
+
+<!-- ═══════════════════ THREADS ═══════════════════ -->
+<div id="panel-th" class="panel">
+
+  <div class="exec">
+    <div class="exec-title">Executive Summary · Threads @babong.vn · Jun 2026</div>
+    <div class="exec-body">Threads đang ở giai đoạn rất sớm: <strong>4 followers</strong>, full Insights chưa unlock (cần 100 followers). Tuần Jun 7–14: <strong>402 views</strong> (+107% từ 194 tuần trước), 4 posts, 1 reply, 1 new follower. Top post: bilingual ORB & TRIO content (6 likes). Channel này đang có momentum nhỏ nhưng cần activation strategy để đạt 100 followers trong 30 ngày.</div>
+    <div class="exec-stats">
+      <div class="exec-stat"><div class="val">4</div><div class="lbl">Followers · Need 100</div></div>
+      <div class="exec-stat"><div class="val">402</div><div class="lbl">Views W2 · ↑ 107%</div></div>
+      <div class="exec-stat"><div class="val">4</div><div class="lbl">Posts W2 · ↑ từ 3</div></div>
+      <div class="exec-stat"><div class="val">18</div><div class="lbl">Total Likes (4 posts)</div></div>
+    </div>
+  </div>
+
+  <!-- WEEK SELECTOR TH -->
+  <div class="sec">
+    <div class="sec-title">Phân tích theo tuần</div>
+    <div class="wk-tabs">
+      <button class="wk-btn active" onclick="setWk('th','w1',this)">Tuần 1 · 1–7 Jun</button>
+      <button class="wk-btn" onclick="setWk('th','w2',this)">Tuần 2 · 8–14 Jun</button>
+    </div>
+    <div id="th-w1" class="wk-panel active">
+      <div class="g4">
+        <div class="card sm"><div class="card-lbl">Posts</div><div class="card-val" style="font-size:22px">3</div><div class="card-sub">Baseline period</div></div>
+        <div class="card sm"><div class="card-lbl">Views</div><div class="card-val" style="font-size:22px">194</div><div class="card-sub">Tuần 1 baseline</div></div>
+        <div class="card sm"><div class="card-lbl">Replies</div><div class="card-val" style="font-size:22px">0</div><div class="card-sub">Chưa có conversation</div></div>
+        <div class="card sm"><div class="card-lbl">New followers</div><div class="card-val" style="font-size:22px">0</div></div>
+      </div>
+    </div>
+    <div id="th-w2" class="wk-panel">
+      <div class="g4">
+        <div class="card sm"><div class="card-lbl">Posts</div><div class="card-val" style="font-size:22px">4</div><div class="card-sub up">↑ từ 3 tuần trước</div></div>
+        <div class="card sm"><div class="card-lbl">Views</div><div class="card-val" style="font-size:22px">402</div><div class="card-sub up">↑ +107% từ 194</div></div>
+        <div class="card sm"><div class="card-lbl">Replies</div><div class="card-val" style="font-size:22px">1</div><div class="card-sub up">↑ từ 0</div></div>
+        <div class="card sm"><div class="card-lbl">New followers</div><div class="card-val" style="font-size:22px">1</div><div class="card-sub up">↑ từ 0</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST PERFORMANCE TH -->
+  <div class="sec">
+    <div class="sec-title">Post Performance — All Posts · Threads (Jun 2026)</div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <table class="post-tbl">
+        <thead><tr>
+          <th style="width:24px">#</th>
+          <th>Caption (dòng đầu) · Date</th>
+          <th class="r">Likes</th>
+          <th>Nhận xét</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><div class="post-rank">1</div></td>
+            <td>
+              <div class="post-title">"ORB & TRIO Open Ring set — Thiết kế nhẫn mở của BABONG..."</div>
+              <div class="post-meta">Jun 8 · Bilingual VN/EN</div>
+              <div class="post-obs">Top performer. Bilingual format + product mechanic ("piercing effect") = curiosity trigger. Đây là content type hoạt động tốt nhất trên Threads.</div>
+            </td>
+            <td class="r tv">6</td>
+            <td><span class="sts sts-g">Best</span></td>
+          </tr>
+          <tr>
+            <td><div class="post-rank">2</div></td>
+            <td>
+              <div class="post-title">"Stack of the day! ORB & TRIO Ring by BABONG"</div>
+              <div class="post-meta">Jun 14 · Image post</div>
+              <div class="post-obs">5 likes. "Stack of the day" = casual, relatable format. Phù hợp Threads tone hơn IG.</div>
+            </td>
+            <td class="r tv">5</td>
+            <td><span class="sts sts-g">Tốt</span></td>
+          </tr>
+          <tr>
+            <td><div class="post-rank">3</div></td>
+            <td>
+              <div class="post-title">"Stack our signature open rings however you like ;)"</div>
+              <div class="post-meta">Jun 10</div>
+              <div class="post-obs">4 likes. Conversational tone + "however you like" = permission marketing. Works for Threads.</div>
+            </td>
+            <td class="r tv">4</td>
+            <td><span class="sts sts-w">Ổn</span></td>
+          </tr>
+          <tr>
+            <td><div class="post-rank">4</div></td>
+            <td>
+              <div class="post-title">"TRIO Ring — Được chế tác từ bạc 925..."</div>
+              <div class="post-meta">Jun 8 · Bilingual</div>
+              <div class="post-obs">3 likes. Product description thuần túy — ít conversation trigger hơn. Cần question hoặc observation ở cuối.</div>
+            </td>
+            <td class="r tv">3</td>
+            <td><span class="sts sts-w">OK</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- THREADS 3 INSIGHTS + 3 RECS -->
+  <div class="sec">
+    <div class="sec-title">3 Insights · 3 Recommendations — Threads</div>
+    <div class="g2">
+      <div>
+        <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:10px">Insights</div>
+        <div class="ins good">
+          <div class="ins-tag">✦ Insight 1 · Bilingual content perform tốt nhất</div>
+          <div class="ins-body">Post số 1 (bilingual ORB & TRIO) đạt 6 likes — cao nhất. Pattern rõ: <strong>VN/EN mixed content resonate hơn pure English hoặc pure Vietnamese</strong> trên Threads audience Việt Nam.</div>
+        </div>
+        <div class="ins warn">
+          <div class="ins-tag">⚠ Insight 2 · Insights locked — cần 100 followers</div>
+          <div class="ins-body">Ở tốc độ hiện tại (1 follower/tuần), cần <strong>96 tuần để unlock</strong>. Cần strategy riêng để scale Threads followers trong 30 ngày thay vì chờ organic.</div>
+        </div>
+        <div class="ins">
+          <div class="ins-tag">→ Insight 3 · Views tăng 107% W2 vs W1</div>
+          <div class="ins-body">Views tăng gần đôi chỉ bằng tăng 1 post (3→4). Signal: <strong>mỗi post thêm có additive effect lớn</strong> ở giai đoạn này. Posting frequency là lever quan trọng nhất trên Threads để grow.</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:10px">Recommendations</div>
+        <div class="ins good">
+          <div class="ins-tag">Rec 1 · Cross-mention Threads trong IG Stories hàng tuần</div>
+          <div class="ins-body"><em>"Chúng mình đang post thêm behind-the-scenes trên Threads @babong.vn"</em> — 1 lần/tuần trong Stories. 123 IG followers → ngay cả 10% chuyển sang follow Threads = +12 followers. Cách nhanh nhất để đạt 100 followers.</div>
+        </div>
+        <div class="ins warn">
+          <div class="ins-tag">Rec 2 · 2 posts/ngày trên Threads, ưu tiên question-based</div>
+          <div class="ins-body">Threads algorithm rewards <strong>replies</strong> — mỗi reply tăng distribution. Format: <em>"ORB hay TRIO — bạn sẽ chọn cái nào đeo hôm nay?"</em> Dễ reply, tăng conversation, phù hợp brand voice intimate.</div>
+        </div>
+        <div class="ins">
+          <div class="ins-tag">Rec 3 · Reply vào 5–10 threads trong niche jewelry/lifestyle VN mỗi ngày</div>
+          <div class="ins-body">Outbound engagement = fastest Threads growth lever. Tìm threads về trang sức, outfit, self-care. Reply <strong>bằng brand voice</strong>: specific, observational, không promotional. Không tag BABONG — chỉ comment genuinely. Mutual follows sẽ đến tự nhiên.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /panel-th -->
+
+</div><!-- /main -->
+
+<script>
+// ─── NAVIGATION ───
+function setCh(ch, btn) {
+  document.querySelectorAll('.c-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + ch).classList.add('active');
+}
+function setTime(t, btn) {
+  document.querySelectorAll('.t-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function setWk(channel, wk, btn) {
+  btn.closest('.sec').querySelectorAll('.wk-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#' + channel + '-w1, #' + channel + '-w2, #' + channel + '-cmp').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById(channel + '-' + wk);
+  if (target) target.classList.add('active');
+}
+
+// ─── CHARTS ───
+const C = {
+  text3: '#7E7868',
+  border: '#DDD7CE',
+  bg2: '#EEEAE3',
+  ig: '#C13584',
+  fb: '#1877F2',
+  wood: '#C16836',
+  wood2: '#9E5228',
+  th: '#555555',
+  text4: '#B4B691'
+};
+const baseOpts = {
+  plugins: {
+    legend: { display: false },
+    tooltip: { backgroundColor: '#402E2A', titleColor: '#EEEAE3', bodyColor: '#B4B691', borderColor: '#5A3E2F', borderWidth: 1 }
+  },
+  scales: {
+    x: { grid: { color: C.border }, ticks: { color: C.text3, font: { size: 10 } } },
+    y: { grid: { color: C.border }, ticks: { color: C.text3, font: { size: 10 } } }
+  }
+};
+const donutOpts = {
+  cutout: '68%', responsive: true, maintainAspectRatio: false,
+  plugins: { legend: { display: false }, tooltip: baseOpts.plugins.tooltip }
+};
+
+// IG Content Mix
+new Chart(document.getElementById('igMix'), {
+  type: 'doughnut',
+  data: { labels: ['Reels', 'Stories', 'Posts'], datasets: [{ data: [50.7, 36.9, 12.5], backgroundColor: [C.ig, C.wood, C.text4], borderWidth: 0 }] },
+  options: donutOpts
+});
+
+// FB Content Mix
+new Chart(document.getElementById('fbMix'), {
+  type: 'doughnut',
+  data: { labels: ['Reel', 'Link', 'Multi-photo', 'Photo', 'Other'], datasets: [{ data: [55.4, 26.6, 10.6, 5.3, 1.9], backgroundColor: [C.fb, C.wood, C.text4, C.text3, C.border], borderWidth: 0 }] },
+  options: donutOpts
+});
+
+// Threads Mix (estimated)
+new Chart(document.getElementById('thMix'), {
+  type: 'doughnut',
+  data: { labels: ['Image post', 'Text thread'], datasets: [{ data: [75, 25], backgroundColor: [C.th, C.text4], borderWidth: 0 }] },
+  options: donutOpts
+});
+
+// IG Audience Mix
+new Chart(document.getElementById('igAudMix'), {
+  type: 'doughnut',
+  data: { labels: ['Non-followers', 'Followers'], datasets: [{ data: [84.2, 15.8], backgroundColor: [C.ig, C.wood], borderWidth: 0 }] },
+  options: donutOpts
+});
+</script>
+</body>
+</html>
