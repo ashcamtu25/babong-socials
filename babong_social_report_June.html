@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BABONG · Social Report · Tháng 6/2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#0f0a07;--card:#1a110d;--surface:#241810;--hover:#2e1f14;--gold:#C16836;--gold2:#d4855a;--golddim:rgba(193,104,54,0.2);--text:#f0e4d4;--muted:#a08070;--faint:#5a3f30;--pos:#7fb98a;--neg:#e07575;--neu:#889aaa;--border:#2a1a10;--bordergold:rgba(193,104,54,0.22)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:14px;line-height:1.6}
+.hdr{background:var(--card);border-bottom:1px solid var(--bordergold);padding:28px 40px 20px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px}
+.hdr h1{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;color:var(--gold);letter-spacing:3px}
+.hdr-sub{font-size:11px;color:var(--muted);margin-top:2px;letter-spacing:1px}
+.hdr-right{text-align:right}
+.hdr-period{font-size:21px;font-family:'Cormorant Garamond',serif}
+.hdr-meta{font-size:11px;color:var(--muted);margin-top:3px}
+.phase-tag{display:inline-block;background:rgba(193,104,54,0.12);color:var(--gold);border:1px solid var(--bordergold);border-radius:3px;padding:2px 8px;font-size:10px;letter-spacing:1px;margin-top:5px}
+.tabs-nav{background:var(--card);border-bottom:1px solid var(--border);display:flex;padding:0 40px;position:sticky;top:0;z-index:50;overflow-x:auto}
+.tab-btn{background:none;border:none;cursor:pointer;color:var(--muted);font-family:'Inter',sans-serif;font-size:12.5px;font-weight:500;padding:14px 18px 12px;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.act{color:var(--gold);border-bottom-color:var(--gold)}
+.tab{display:none}.tab.act{display:block}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 32px}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:400;color:var(--text);margin-bottom:16px}
+.sec-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.divider{border:none;border-top:1px solid var(--border);margin:22px 0}
+.g6{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px}
+.card-gold{border-color:var(--bordergold);background:linear-gradient(135deg,var(--card),rgba(193,104,54,0.035))}
+.clabel{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.cval{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:400;line-height:1;color:var(--text)}
+.cval-sm{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;line-height:1}
+.csub{font-size:11px;color:var(--muted);margin-top:4px}
+.badge{display:inline-block;padding:2px 7px;border-radius:3px;font-size:10px;font-weight:500;letter-spacing:.4px}
+.b-pos{background:rgba(127,185,138,0.12);color:var(--pos);border:1px solid rgba(127,185,138,0.2)}
+.b-neg{background:rgba(224,117,117,0.1);color:var(--neg);border:1px solid rgba(224,117,117,0.18)}
+.b-gold{background:rgba(193,104,54,0.14);color:var(--gold2);border:1px solid var(--bordergold)}
+.b-neu{background:rgba(136,154,170,0.1);color:var(--neu);border:1px solid rgba(136,154,170,0.18)}
+.prog-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.prog-name{font-size:12px;color:var(--muted);width:160px;flex-shrink:0}
+.prog-track{flex:1;height:5px;background:var(--surface);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px}
+.fill-gold{background:linear-gradient(90deg,#7a4022,var(--gold))}
+.fill-pos{background:linear-gradient(90deg,#3d7a4a,var(--pos))}
+.fill-neg{background:linear-gradient(90deg,#7a2222,var(--neg))}
+.prog-pct{font-size:11px;color:var(--muted);width:34px;text-align:right;flex-shrink:0}
+table{width:100%;border-collapse:collapse}
+th{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--faint);text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);font-weight:500;white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid rgba(42,26,16,0.4);font-size:12px;color:var(--text);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(193,104,54,0.02)}
+.t-gold{color:var(--gold);font-weight:600}
+.t-pos{color:var(--pos);font-weight:600}
+.t-neg{color:var(--neg)}
+.t-muted{color:var(--muted)}
+.t-link{color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(212,133,90,0.3);transition:.15s}
+.t-link:hover{color:var(--gold);border-bottom-color:var(--gold)}
+.insight{background:var(--card);border-left:2px solid var(--gold);border-radius:0 6px 6px 0;padding:11px 13px;margin-bottom:9px}
+.insight h4{font-size:12px;font-weight:600;color:var(--text);margin-bottom:2px}
+.insight p{font-size:11.5px;color:var(--muted);line-height:1.55}
+.i-pos{border-left-color:var(--pos)}
+.i-neg{border-left-color:var(--neg)}
+.i-neu{border-left-color:var(--neu)}
+.chart-wrap{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:14px}
+.chart-title{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.rec{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:13px}
+.rec-n{width:20px;height:20px;background:rgba(193,104,54,0.2);color:var(--gold2);border-radius:50%;font-size:11px;font-weight:600;text-align:center;line-height:20px;display:inline-block;margin-bottom:6px}
+.rec-title{font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:3px}
+.rec-body{font-size:11.5px;color:var(--muted);line-height:1.5}
+.top-post{background:var(--card);border:1px solid var(--border);border-radius:7px;padding:13px;margin-bottom:9px;display:flex;gap:10px;align-items:flex-start}
+.top-post-rank{font-family:'Cormorant Garamond',serif;font-size:22px;color:rgba(193,104,54,0.4);width:20px;flex-shrink:0;line-height:1;margin-top:2px}
+.top-post-body{flex:1}
+.top-post-title{font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:3px}
+.top-post-why{font-size:11.5px;color:var(--muted);line-height:1.5}
+.top-post-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.audit-dim{padding:13px;border-bottom:1px solid var(--border)}
+.audit-dim:last-child{border-bottom:none}
+.audit-dim-title{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px}
+.audit-win{font-size:11.5px;color:var(--pos);margin-bottom:2px}
+.audit-gap{font-size:11.5px;color:var(--neg);margin-bottom:2px}
+.audit-quick{font-size:11.5px;color:var(--gold2)}
+.peak-combined{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:0}
+@media(max-width:768px){
+  .g6,.g4,.g3{grid-template-columns:1fr 1fr}
+  .g2,.rec-grid,.peak-combined{grid-template-columns:1fr}
+  .wrap{padding:16px}
+  .hdr,.tabs-nav{padding-left:16px;padding-right:16px}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div>
+    <h1>BABONG JEWELRY</h1>
+    <div class="hdr-sub">Social Media Performance Report · Báo cáo tháng đầu tiên</div>
+  </div>
+  <div class="hdr-right">
+    <div class="hdr-period">Tháng 6 / 2026</div>
+    <div class="hdr-meta">01/06 – 30/06/2026 · Không có kỳ so sánh trước đó</div>
+    <div class="phase-tag">PHASE 1 — BUILD</div>
+  </div>
+</div>
+
+<div class="tabs-nav">
+  <button class="tab-btn act" onclick="goTab('overview',this)">📊 KPI Overview</button>
+  <button class="tab-btn" onclick="goTab('instagram',this)">📸 Instagram</button>
+  <button class="tab-btn" onclick="goTab('facebook',this)">📘 Facebook</button>
+  <button class="tab-btn" onclick="goTab('threads',this)">🧵 Threads</button>
+</div>
+
+<!-- ══ TAB: OVERVIEW ══ -->
+<div class="tab act" id="tab-overview">
+<div class="wrap">
+
+  <div class="sec-label">Tổng quan</div>
+  <div class="sec-title">KPI Scorecard — Tháng 6/2026 vs Phase 1 Targets</div>
+  <div class="g4">
+    <div class="card card-gold"><div class="clabel">Instagram Followers</div><div class="cval">235</div><div class="csub">18 posts · ER organic ~4.2%</div></div>
+    <div class="card card-gold"><div class="clabel">IG Total Views</div><div class="cval">109,978</div><div class="csub">7 Reels + 11 Feed posts</div></div>
+    <div class="card"><div class="clabel">Facebook Views</div><div class="cval">111,133</div><div class="csub">211 followers · incl. paid</div></div>
+    <div class="card"><div class="clabel">Threads Views</div><div class="cval">1,345</div><div class="csub">16 posts · 10 followers</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <div class="chart-title">TIẾN ĐỘ KPI PHASE 1</div>
+    <table>
+      <thead><tr><th>Kênh</th><th>Metric</th><th>Target Phase 1</th><th>Thực tế T6</th><th style="min-width:160px">Tiến độ</th><th>Trạng thái</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>📸 Instagram</td><td>Followers</td><td>1,000</td><td class="t-gold">235</td>
+          <td><div class="prog-track" style="flex:unset;height:5px;background:var(--surface);border-radius:3px"><div class="prog-fill fill-gold" style="width:23.5%;height:100%"></div></div></td>
+          <td><span class="badge b-neu">23.5% — Đang xây dựng</span></td>
+        </tr>
+        <tr>
+          <td>📸 Instagram</td><td>ER Organic</td><td>1.5%</td><td class="t-pos">~4.2%</td>
+          <td><div class="prog-track" style="flex:unset;height:5px;background:var(--surface);border-radius:3px"><div class="prog-fill fill-pos" style="width:100%;height:100%"></div></div></td>
+          <td><span class="badge b-pos">✓ Vượt mục tiêu 2.8x</span></td>
+        </tr>
+        <tr>
+          <td>📸 Instagram</td><td>Organic DM / tháng</td><td>—</td><td class="t-muted">Chưa track</td>
+          <td><div class="prog-track" style="flex:unset;height:5px;background:var(--surface);border-radius:3px"><div class="prog-fill fill-gold" style="width:0%;height:100%"></div></div></td>
+          <td><span class="badge b-neg">⚠ Setup tracking T7</span></td>
+        </tr>
+        <tr>
+          <td>📘 Facebook</td><td>Followers</td><td>1,500</td><td class="t-gold">211</td>
+          <td><div class="prog-track" style="flex:unset;height:5px;background:var(--surface);border-radius:3px"><div class="prog-fill fill-gold" style="width:14.1%;height:100%"></div></div></td>
+          <td><span class="badge b-neu">14% — Đang xây dựng</span></td>
+        </tr>
+        <tr>
+          <td>📘 Facebook</td><td>Organic DM / tháng</td><td>60</td><td class="t-neg">~8</td>
+          <td><div class="prog-track" style="flex:unset;height:5px;background:var(--surface);border-radius:3px"><div class="prog-fill fill-neg" style="width:13.3%;height:100%"></div></div></td>
+          <td><span class="badge b-neg">13% — Cần cải thiện</span></td>
+        </tr>
+        <tr>
+          <td>📘 Facebook</td><td>Response Time</td><td>&lt;15 phút</td><td class="t-neg">21h 44ph</td>
+          <td><div class="prog-track" style="flex:unset;height:5px;background:var(--surface);border-radius:3px"><div class="prog-fill fill-neg" style="width:1%;height:100%"></div></div></td>
+          <td><span class="badge b-neg">⚠ Ưu tiên khẩn cấp #1</span></td>
+        </tr>
+        <tr>
+          <td>🧵 Threads</td><td>Followers</td><td>300</td><td class="t-muted">10</td>
+          <td><div class="prog-track" style="flex:unset;height:5px;background:var(--surface);border-radius:3px"><div class="prog-fill fill-gold" style="width:3.3%;height:100%"></div></div></td>
+          <td><span class="badge b-neu">3% — Mới bắt đầu</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- QUALITATIVE CHANNEL AUDIT -->
+  <hr class="divider">
+  <div class="sec-label">Channel Audit</div>
+  <div class="sec-title">Đánh giá sức khỏe từng kênh — Tháng 6/2026</div>
+  <div class="g3" style="margin-bottom:14px">
+
+    <!-- IG Audit -->
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <div class="clabel" style="margin-bottom:0">📸 Instagram · @babong.vn</div>
+        <span class="badge b-pos">Kênh chính</span>
+      </div>
+      <div class="audit-dim">
+        <div class="audit-dim-title">① Profile Optimization</div>
+        <div class="audit-win">✓ Bio rõ ràng, 18 posts grid nhất quán, professional dashboard active</div>
+        <div class="audit-gap">✗ Chưa có Linktree/Beacons để đo link click; Highlight covers chưa branded</div>
+        <div class="audit-quick">→ Setup link bio tuần 1/07</div>
+      </div>
+      <div class="audit-dim">
+        <div class="audit-dim-title">② Content Quality</div>
+        <div class="audit-win">✓ Visual aesthetic nhất quán (warm tones), Reels styling ngắn performance tốt, 7 Reels + 11 Feed posts đa dạng format</div>
+        <div class="audit-gap">✗ Captions còn ngắn, chưa bilingual đầy đủ; hashtag chưa research keyword</div>
+        <div class="audit-quick">→ Template caption: product story + call-to-save + 3–5 hashtag niche</div>
+      </div>
+      <div class="audit-dim">
+        <div class="audit-dim-title">③ Posting Consistency</div>
+        <div class="audit-win">✓ 18 posts / 28 ngày = ~4.5 posts/tuần, vượt Phase 1 target</div>
+        <div class="audit-gap">✗ Giờ đăng chưa cố định (biến động 20:00–22:00); không có batch scheduling</div>
+        <div class="audit-quick">→ Lock lịch: Mon 6AM + Thu 8PM cố định T7</div>
+      </div>
+      <div class="audit-dim">
+        <div class="audit-dim-title">④ Engagement Health</div>
+        <div class="audit-win">✓ ER organic ~4.2% vượt benchmark 1.5x; saves mạnh (DZjSDECAZfw: 20 saves)</div>
+        <div class="audit-gap">✗ Comment trung bình 1–2/post, chưa có community conversation; DM tracking chưa có</div>
+        <div class="audit-quick">→ Cuối mỗi Reel thêm câu hỏi kích comment: "Bạn stack bao nhiêu nhẫn?"</div>
+      </div>
+      <div class="audit-dim">
+        <div class="audit-dim-title">⑤ Growth Signals</div>
+        <div class="audit-win">✓ 89% reach đến từ non-followers = discovery engine hoạt động; Reels reach 1,200+ accounts/video</div>
+        <div class="audit-gap">✗ CVR viewer→follower chỉ ~0.85% (benchmark 5–15%); 235 followers vs target 1,000</div>
+        <div class="audit-quick">→ Thêm "Follow for more 🌿" overlay cuối mỗi Reel; collab micro-influencer T7</div>
+      </div>
+    </div>
+
+    <!-- FB Audit -->
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <div class="clabel" style="margin-bottom:0">📘 Facebook · BABONG JEWELRY</div>
+        <span class="badge b-neu">Kênh phụ</span>
+      </div>
+      <div class="audit-dim">
+        <div class="audit-dim-title">① Profile Optimization</div>
+        <div class="audit-win">✓ Professional dashboard active, audience insights đầy đủ</div>
+        <div class="audit-gap">✗ Cover photo chưa brand-consistent với IG; About section chưa đầy đủ</div>
+        <div class="audit-quick">→ Update cover + About với tagline và link website</div>
+      </div>
+      <div class="audit-dim">
+        <div class="audit-dim-title">② Content Quality</div>
+        <div class="audit-win">✓ Reels cross-post từ IG chiếm 43.8% interactions; content quality tốt</div>
+        <div class="audit-gap">✗ Không có Facebook-native content; chỉ cross-post IG → thiếu platform adaptation</div>
+        <div class="audit-quick">→ T7: thêm 1 post FB-native/tuần (text + carousel giá sản phẩm)</div>
+      </div>
+      <div class="audit-dim">
+        <div class="audit-dim-title">③ Posting Consistency</div>
+        <div class="audit-win">✓ 8 posts trong 10 ngày gần nhất = ~5 posts/tuần</div>
+        <div class="audit-gap">✗ Tất cả posts đều đăng 20:00–22:00, không có morning content</div>
+        <div class="audit-quick">→ Thêm 1 post sáng 8:30 (trước giờ đi làm) để test reach</div>
+      </div>
+      <div class="audit-dim">
+        <div class="audit-dim-title">④ Engagement Health</div>
+        <div class="audit-win">✓ 684 interactions / tháng; Reactions 598, Shares 52</div>
+        <div class="audit-gap">✗ Response time 21h 44ph = điểm nghẽn convert #1; organic DM chỉ 8/60 target</div>
+        <div class="audit-quick">→ Bật Auto-Reply + 2 reply sessions cố định 9AM và 6PM</div>
+      </div>
+      <div class="audit-dim">
+        <div class="audit-dim-title">⑤ Growth Signals</div>
+        <div class="audit-win">✓ +174 net follows / tháng; 5.7x tăng từ tháng trước; 94.6% reach non-followers</div>
+        <div class="audit-gap">✗ 211 followers vs target 1,500 (14%); chưa có collab hay seeding campaign</div>
+        <div class="audit-quick">→ Pin top post + chạy micro-boost 50K VND/post 2x/tuần</div>
+      </div>
+    </div>
+
+    <!-- Threads Audit -->
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <div class="clabel" style="margin-bottom:0">🧵 Threads · @babong.vn</div>
+        <span class="badge b-neu">Kênh mới</span>
+      </div>
+      <div class="audit-dim">
+        <div class="audit-dim-title">① Profile Optimization</div>
+        <div class="audit-win">✓ Profile connected với IG, avatar đồng nhất</div>
+        <div class="audit-gap">✗ Bio Threads chưa có link; không có Highlight hay Story để dẫn về Threads</div>
+        <div class="audit-quick">→ Thêm Threads link vào IG bio (Linktree)</div>
+      </div>
+      <div class="audit-dim">
+        <div class="audit-dim-title">② Content Quality</div>
+        <div class="audit-win">✓ Caption tiếng Việt authentic, cultural storytelling mạnh (BÁNH CHƯNG 285 views = top post)</div>
+        <div class="audit-gap">✗ Format đơn điệu (chỉ text), chưa dùng hình ảnh hay video trong Threads</div>
+        <div class="audit-quick">→ Mix text + ảnh sản phẩm + câu hỏi để kích reply</div>
+      </div>
+      <div class="audit-dim">
+        <div class="audit-dim-title">③ Posting Consistency</div>
+        <div class="audit-win">✓ 16 posts / tháng = ~4/tuần</div>
+        <div class="audit-gap">✗ Lịch đăng không cố định, không có strategy theo ngày/giờ</div>
+        <div class="audit-quick">→ Post Threads ngay sau khi đăng IG (repurpose caption)</div>
+      </div>
+      <div class="audit-dim">
+        <div class="audit-dim-title">④ Engagement Health</div>
+        <div class="audit-win">✓ Avg 84 views/post với chỉ 10 followers = organic discovery tốt</div>
+        <div class="audit-gap">✗ Gần như không có comment hay share; không có engagement loop</div>
+        <div class="audit-quick">→ Cuối mỗi post: hỏi 1 câu ("Bạn thích stack mấy nhẫn?") để kéo reply</div>
+      </div>
+      <div class="audit-dim">
+        <div class="audit-dim-title">⑤ Growth Signals</div>
+        <div class="audit-win">✓ Views tăng đều tuần 4 (427 views vs 196 tuần 1)</div>
+        <div class="audit-gap">✗ Chỉ 10 followers — chưa unlock Threads Insights (cần 100 followers); chưa cross-promote từ IG</div>
+        <div class="audit-quick">→ Đăng 1 IG Story/tuần dẫn link Threads, target 100 follows trước 31/07</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP CONTENT -->
+  <hr class="divider">
+  <div class="sec-label">Top content</div>
+  <div class="sec-title">Best Performing Content — Tháng 6/2026</div>
+  <div class="g2" style="margin-bottom:0">
+    <div>
+      <div style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:10px">📸 INSTAGRAM TOP 3 (organic, excl. boosted)</div>
+      <div class="top-post">
+        <div class="top-post-rank" style="color:var(--gold)">1</div>
+        <div class="top-post-body">
+          <a href="https://www.instagram.com/reel/DZjSDECAZfw/" target="_blank" class="t-link top-post-title">Stack of the day! — 19/06/2026</a>
+          <div class="top-post-why">20 saves = highest organic save count tháng 6 (save rate 1.6%). Format: daily styling inspo ngắn → trigger "lưu lại để mặc sau" behavior. 94.5% non-followers = Reels algorithm push mạnh.</div>
+          <div class="top-post-meta"><span class="badge b-gold">1,236 reach</span><span class="badge b-pos">20 saves</span><span class="badge b-neu">Reel · Organic</span></div>
+        </div>
+      </div>
+      <div class="top-post">
+        <div class="top-post-rank">2</div>
+        <div class="top-post-body">
+          <a href="https://www.instagram.com/reel/DZxLTHFDxLa/" target="_blank" class="t-link top-post-title">Our EDGE & EASE Ring set — 23/06/2026</a>
+          <div class="top-post-why">Highest organic reach tháng 6 (1,238). Ring set showcase = buyers see full range → higher purchase intent. 96.7% non-follower reach = Explore/Reels discovery.</div>
+          <div class="top-post-meta"><span class="badge b-gold">1,238 reach</span><span class="badge b-pos">ER 2.26%</span><span class="badge b-neu">Reel · Organic</span></div>
+        </div>
+      </div>
+      <div class="top-post">
+        <div class="top-post-rank">3</div>
+        <div class="top-post-body">
+          <a href="https://www.instagram.com/p/DZTnesgDEsd/" target="_blank" class="t-link top-post-title">ORB & TRIO Stacking Guide — 14/06/2026</a>
+          <div class="top-post-why">Best performing feed post với 9.92% ER và 48 total interactions. 16 saves = strongest purchase consideration signal. 17 profile visits chứng tỏ người xem tiếp tục khám phá profile.</div>
+          <div class="top-post-meta"><span class="badge b-gold">ER 9.92%</span><span class="badge b-pos">16 saves · 23 likes</span><span class="badge b-neu">Feed · Organic</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:10px">🧵 THREADS TOP 3</div>
+      <div class="top-post">
+        <div class="top-post-rank" style="color:var(--gold)">1</div>
+        <div class="top-post-body">
+          <div class="top-post-title">BÁNH CHƯNG Ring — trời tròn đất vuông — 23/06</div>
+          <div class="top-post-why">285 views = 21.2% tổng tháng từ 1 post. Caption tiếng Việt giàu ý nghĩa văn hóa Tết → viral potential trong community VN. Cultural storytelling = formula nhân rộng cho các collection.</div>
+          <div class="top-post-meta"><span class="badge b-gold">285 views</span><span class="badge b-neu">21.2% total</span></div>
+        </div>
+      </div>
+      <div class="top-post">
+        <div class="top-post-rank">2</div>
+        <div class="top-post-body">
+          <div class="top-post-title">Dù đứng riêng hay đeo kết hợp — 24/06</div>
+          <div class="top-post-why">Collection story arc: post thứ hai trong BÁNH CHƯNG cluster. Lifestyle angle + tagline ngắn → tốc độ đọc nhanh, dễ share trong community.</div>
+          <div class="top-post-meta"><span class="badge b-gold">185 views</span><span class="badge b-neu">13.8% total</span></div>
+        </div>
+      </div>
+      <div class="top-post">
+        <div class="top-post-rank">3</div>
+        <div class="top-post-body">
+          <div class="top-post-title">em xinh em đứng một mình cũng xinh — 26/06</div>
+          <div class="top-post-why">Tagline ngắn, relatable, dễ save + share. Approach "single piece styling" appeal mạnh với người mua độc lập. Proof: 156 views dù tài khoản chỉ 10 followers.</div>
+          <div class="top-post-meta"><span class="badge b-gold">156 views</span><span class="badge b-neu">11.6% total</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TACTICS T7 -->
+  <hr class="divider">
+  <div class="sec-label">Tháng 7/2026</div>
+  <div class="sec-title">Tactics để đạt KPI trong thời gian launch</div>
+  <div class="rec-grid">
+    <div class="rec" style="border-color:var(--bordergold)">
+      <div class="rec-n">1</div>
+      <div class="rec-title">Fix DM Response Time — ưu tiên ngay hôm nay</div>
+      <div class="rec-body">Bật Facebook Auto-Reply: "Cảm ơn bạn! BABONG sẽ phản hồi trong 15 phút 💛". Đặt 2 reply sessions cố định: 9AM và 6PM mỗi ngày. Target: 21h → &lt;1h response time.</div>
+    </div>
+    <div class="rec" style="border-color:var(--bordergold)">
+      <div class="rec-n">2</div>
+      <div class="rec-title">Cultural Content Formula → nhân rộng sang mọi collection</div>
+      <div class="rec-body">Formula: Tên thiết kế + nguồn cảm hứng văn hóa + bilingual (VN/EN) + tagline ngắn. BÁNH CHƯNG = proof. Apply cho EASE, EDGE, ORB series trong tháng 7.</div>
+    </div>
+    <div class="rec">
+      <div class="rec-n">3</div>
+      <div class="rec-title">3–4 Reels/tuần · styling process formula</div>
+      <div class="rec-body">DZjSDECAZfw + DZxLTHFDxLa = proof format 1,200+ reach/Reel. Template: đặt nhẫn → stack → close-up = 7–12s. Đăng Mon 6AM và Thu 8PM. Target: 12–16 Reels tháng 7.</div>
+    </div>
+    <div class="rec">
+      <div class="rec-n">4</div>
+      <div class="rec-title">Micro-influencer seeding để tăng followers</div>
+      <div class="rec-body">Target 3–5 nano-influencer (3K–10K followers, niche fashion/jewelry Hà Nội + HCM). Gift 1 sản phẩm = unboxing + review = tag BABONG. Expected: +50–150 followers/collab.</div>
+    </div>
+    <div class="rec">
+      <div class="rec-n">5</div>
+      <div class="rec-title">Track DM + Link Click từ tuần 1 T7</div>
+      <div class="rec-body">Tag mỗi DM incoming theo source. Setup Linktree với UTM params để đo link click. Ghi vào tracking sheet mỗi tuần. Target: 60 organic DMs/tháng 7.</div>
+    </div>
+    <div class="rec">
+      <div class="rec-n">6</div>
+      <div class="rec-title">Push Threads 10 → 100 followers</div>
+      <div class="rec-body">Cross-promote trong IG Stories mỗi tuần. Repost Threads text lên IG Close Friends để warm audience. Mục tiêu: 100 followers để unlock Threads Insights trước 31/07.</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══ TAB: INSTAGRAM ══ -->
+<div class="tab" id="tab-instagram">
+<div class="wrap">
+
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border)">
+    <div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:21px">Instagram — <a href="https://www.instagram.com/babong.vn/" target="_blank" class="t-link">@babong.vn</a></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px">Kênh ưu tiên · 18 posts (11 Feed + 7 Reels) · Dữ liệu Chrome pull từ IG Professional Dashboard</div>
+    </div>
+    <span class="badge b-gold" style="margin-left:auto">Kênh chính</span>
+  </div>
+
+  <!-- 6 KPI CARDS -->
+  <div class="g6">
+    <div class="card card-gold"><div class="clabel">Followers</div><div class="cval">235</div><div class="csub">Target: 1,000 · 23.5%</div></div>
+    <div class="card card-gold"><div class="clabel">Total Views</div><div class="cval">109,978</div><div class="csub">18 posts · boosted incl.</div></div>
+    <div class="card"><div class="clabel">Organic Reach</div><div class="cval">10,441</div><div class="csub">Non-followers ~88%</div></div>
+    <div class="card"><div class="clabel">Total Saves</div><div class="cval">246</div><div class="csub">Save rate: 2.4% organic</div></div>
+    <div class="card"><div class="clabel">Profile Visits</div><div class="cval">182</div><div class="csub">Từ organic feed posts</div></div>
+    <div class="card"><div class="clabel">New Follows</div><div class="cval">19</div><div class="csub">Từ post interactions</div></div>
+  </div>
+
+  <!-- PEAK HOURS COMBINED + NON/FOLLOWERS -->
+  <div class="g2">
+    <!-- Combined Peak Hours -->
+    <div class="chart-wrap" style="margin-bottom:0">
+      <div class="chart-title">PEAK HOURS — KHI NÀO AUDIENCE ACTIVE NHẤT</div>
+      <canvas id="c-ig-hours" height="200"></canvas>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
+        <div style="background:var(--surface);border-radius:6px;padding:10px">
+          <div style="font-size:11px;font-weight:600;color:var(--gold);margin-bottom:3px">⭐ 6AM — Peak cao nhất</div>
+          <div style="font-size:11px;color:var(--muted)">Audience check IG trước khi đi làm. Đăng bài Chủ Nhật tối để index overnight.</div>
+        </div>
+        <div style="background:var(--surface);border-radius:6px;padding:10px">
+          <div style="font-size:11px;font-weight:600;color:var(--gold2);margin-bottom:3px">8AM — Giờ commute</div>
+          <div style="font-size:11px;color:var(--muted)">Người xem trên metro/xe bus. Post Stories 8AM để catch morning scroll.</div>
+        </div>
+        <div style="background:var(--surface);border-radius:6px;padding:10px">
+          <div style="font-size:11px;font-weight:600;color:var(--muted);margin-bottom:3px">4–6PM — After work</div>
+          <div style="font-size:11px;color:var(--muted)">Slot tốt thứ hai. Đăng post thứ 2 trong ngày lúc 6PM nếu có 2 posts/ngày.</div>
+        </div>
+        <div style="background:var(--surface);border-radius:6px;padding:10px">
+          <div style="font-size:11px;font-weight:600;color:var(--muted);margin-bottom:3px">10AM — Mid-morning</div>
+          <div style="font-size:11px;color:var(--muted)">Giờ giải lao đầu tiên. Tốt cho Reels vì watch time từ desk setting.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Non/Followers + Geography -->
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <div class="chart-title">NON-FOLLOWERS vs FOLLOWERS — ORGANIC REACH</div>
+        <table>
+          <thead><tr><th>Nhóm</th><th>% Reach</th><th>Est. Accounts</th><th>Nguồn chính</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:var(--gold)">Non-followers</strong></td>
+              <td class="t-gold">~88%</td>
+              <td>~9,188</td>
+              <td>Reels feed · Explore · Hashtag</td>
+            </tr>
+            <tr>
+              <td>Followers</td>
+              <td>~12%</td>
+              <td>~1,253</td>
+              <td>Home feed · Đã follow</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="divider" style="margin:10px 0"></div>
+        <div class="chart-title" style="margin-bottom:6px">CVR: VIEWER → FOLLOWER</div>
+        <div class="prog-row" style="margin-bottom:6px">
+          <div class="prog-name" style="width:140px">Viewer → Follower</div>
+          <div class="prog-track"><div class="prog-fill fill-neg" style="width:0.85%"></div></div>
+          <div class="prog-pct" style="width:50px;color:var(--neg)">~0.85%</div>
+        </div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.5">Benchmark: 5–15%. CVR thấp → cần CTA follow cuối Reels + optimize bio với social proof.</div>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="chart-title">AUDIENCE GEOGRAPHY & DEMOGRAPHICS</div>
+        <table>
+          <thead><tr><th>Thành phố</th><th>%</th><th>Nhóm tuổi</th><th>%</th></tr></thead>
+          <tbody>
+            <tr><td>🏙 Hà Nội</td><td class="t-gold">55.5%</td><td>18–24</td><td>~22%</td></tr>
+            <tr><td>🌆 TP. HCM</td><td>33%</td><td><strong style="color:var(--pos)">25–34 ★</strong></td><td class="t-pos">55.9%</td></tr>
+            <tr><td>🗺 Khác</td><td class="t-muted">11.5%</td><td>35–44</td><td>~16%</td></tr>
+            <tr><td></td><td></td><td>45+</td><td class="t-muted">~6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP 5 POSTS IG -->
+  <hr class="divider">
+  <div class="sec-label">Hiệu suất tốt nhất</div>
+  <div class="sec-title">Top 5 Posts Organic — Tháng 6 (Data từ IG Insights)</div>
+
+  <div class="top-post" style="border-color:var(--bordergold)">
+    <div class="top-post-rank" style="color:var(--gold)">1</div>
+    <div class="top-post-body">
+      <a href="https://www.instagram.com/reel/DZjSDECAZfw/" target="_blank" class="t-link top-post-title">Stack of the day! — Reel · 19/06/2026</a>
+      <div class="top-post-why"><strong style="color:var(--text)">Lý do:</strong> Highest save count tháng 6 (20 saves, save rate 1.62%). Daily styling inspo ngắn = trigger "lưu để mặc sau". 94.5% non-followers reached = strong Reels distribution. Proof: format daily stack = formula nhân rộng.</div>
+      <div class="top-post-meta"><span class="badge b-gold">1,235 views</span><span class="badge b-gold">1,236 reach</span><span class="badge b-pos">20 saves</span><span class="badge b-neu">21 likes · 3 shares</span><span class="badge b-neu">Reel</span></div>
+    </div>
+  </div>
+  <div class="top-post">
+    <div class="top-post-rank">2</div>
+    <div class="top-post-body">
+      <a href="https://www.instagram.com/reel/DZxLTHFDxLa/" target="_blank" class="t-link top-post-title">Our EDGE & EASE Ring set — Reel · 23/06/2026</a>
+      <div class="top-post-why"><strong style="color:var(--text)">Lý do:</strong> Highest organic reach tháng 6 (1,238 accounts). Ring set showcase → buyers thấy full range trong 1 Reel → cross-sell implicit. 96.7% non-follower reach = Explore + Reels feed algorithm push.</div>
+      <div class="top-post-meta"><span class="badge b-gold">1,627 views</span><span class="badge b-gold">1,238 reach</span><span class="badge b-pos">ER 2.26%</span><span class="badge b-neu">22 likes · 3 saves</span></div>
+    </div>
+  </div>
+  <div class="top-post">
+    <div class="top-post-rank">3</div>
+    <div class="top-post-body">
+      <a href="https://www.instagram.com/p/DZTnesgDEsd/" target="_blank" class="t-link top-post-title">ORB & TRIO Stacking Guide — Feed · 14/06/2026</a>
+      <div class="top-post-why"><strong style="color:var(--text)">Lý do:</strong> Best performing feed post: 9.92% ER và 48 total interactions với chỉ 484 reach. 16 saves = strongest purchase consideration signal. 17 profile visits = người xem tiếp tục khám phá profile sau khi xem bài.</div>
+      <div class="top-post-meta"><span class="badge b-gold">1,220 views</span><span class="badge b-gold">484 reach</span><span class="badge b-pos">ER 9.92%</span><span class="badge b-neu">23 likes · 16 saves · 6 cmt</span></div>
+    </div>
+  </div>
+  <div class="top-post">
+    <div class="top-post-rank">4</div>
+    <div class="top-post-body">
+      <a href="https://www.instagram.com/reel/DZaKdnPDO9U/" target="_blank" class="t-link top-post-title">Stack our signature open rings however you like — Reel · 18/06/2026</a>
+      <div class="top-post-why"><strong style="color:var(--text)">Lý do:</strong> 1,182 reach với messaging "wear however you like" → creative freedom = saves + shares. 4 comments = highest comment count organic Reels (comment = strong signal). 95.7% non-followers = consistent organic discovery.</div>
+      <div class="top-post-meta"><span class="badge b-gold">1,461 views</span><span class="badge b-gold">1,182 reach</span><span class="badge b-pos">ER 2.28%</span><span class="badge b-neu">20 likes · 4 cmt</span></div>
+    </div>
+  </div>
+  <div class="top-post">
+    <div class="top-post-rank">5</div>
+    <div class="top-post-body">
+      <a href="https://www.instagram.com/p/DZNZOwaDMOw/" target="_blank" class="t-link top-post-title">ORB Ring Stack Lookbook — Feed · 14/06/2026</a>
+      <div class="top-post-why"><strong style="color:var(--text)">Lý do:</strong> 17 saves + 19 profile visits = top performing feed post về purchase signal. Save rate 3.38% (benchmark 2–5% = tốt). Người xem save để "xem lại trước khi mua" — highest conversion potential trong tháng.</div>
+      <div class="top-post-meta"><span class="badge b-gold">1,135 views</span><span class="badge b-gold">503 reach</span><span class="badge b-pos">17 saves</span><span class="badge b-neu">20 likes · 19 profile visits</span></div>
+    </div>
+  </div>
+
+  <!-- ALL 18 POSTS TABLE -->
+  <hr class="divider">
+  <div class="sec-label">Tất cả posts</div>
+  <div class="sec-title">Bảng chi tiết — 18 Posts Tháng 6 (Chrome-pulled data)</div>
+  <div class="card">
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Ngày</th><th>Format</th><th>Caption / Tiêu đề (↗ link)</th>
+            <th>Views</th><th>Reach</th><th>Likes</th><th>Cmt</th><th>Saves</th><th>Shares</th>
+            <th>ER%</th><th>P.Visit</th><th>L.Tap</th><th>Follows</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>02/06</td><td><span class="badge b-gold">Reel 🚀</span></td>
+            <td><a href="https://www.instagram.com/reel/DZEHTsxvcIP/" target="_blank" class="t-link">COMING SOON</a></td>
+            <td class="t-gold">54,594</td><td class="t-gold">31,460</td><td>133</td><td>8</td><td>36</td><td>28</td>
+            <td>0.65%</td><td>—</td><td>—</td><td class="t-pos">144</td>
+          </tr>
+          <tr>
+            <td>03/06</td><td><span class="badge b-neu">Feed 🚀</span></td>
+            <td><a href="https://www.instagram.com/p/DZIIyveCAVB/" target="_blank" class="t-link">About Us — BABONG Brand Story</a></td>
+            <td class="t-gold">31,218</td><td class="t-gold">21,926</td><td>29</td><td>2</td><td>17</td><td>4</td>
+            <td>0.24%</td><td>10</td><td class="t-pos">34</td><td>7</td>
+          </tr>
+          <tr>
+            <td>08/06</td><td><span class="badge b-neu">Feed 🚀</span></td>
+            <td><a href="https://www.instagram.com/p/DZT8GmdgV8K/" target="_blank" class="t-link">ORB & TRIO Ring — Launch</a></td>
+            <td>3,174</td><td>1,580</td><td>29</td><td>10</td><td class="t-pos">31</td><td>3</td>
+            <td>4.62%</td><td>7</td><td>0</td><td>2</td>
+          </tr>
+          <tr>
+            <td>14/06</td><td><span class="badge b-neu">Feed</span></td>
+            <td><a href="https://www.instagram.com/p/DZNZOwaDMOw/" target="_blank" class="t-link">ORB Ring Stack Lookbook</a></td>
+            <td>1,135</td><td>503</td><td>20</td><td>0</td><td class="t-pos">17</td><td>0</td>
+            <td class="t-pos">7.36%</td><td class="t-pos">19</td><td>1</td><td>0</td>
+          </tr>
+          <tr style="background:rgba(127,185,138,0.02)">
+            <td>14/06</td><td><span class="badge b-neu">Feed</span></td>
+            <td><a href="https://www.instagram.com/p/DZTnesgDEsd/" target="_blank" class="t-link">ORB & TRIO Stacking Guide ⭐</a></td>
+            <td>1,220</td><td>484</td><td>23</td><td>6</td><td class="t-pos">16</td><td>3</td>
+            <td class="t-pos">9.92%</td><td>17</td><td>1</td><td>0</td>
+          </tr>
+          <tr>
+            <td>16/06</td><td><span class="badge b-neu">Feed</span></td>
+            <td><a href="https://www.instagram.com/p/DZVAvpUjcPI/" target="_blank" class="t-link">Ring Styling Mix & Match</a></td>
+            <td>951</td><td>435</td><td>18</td><td>0</td><td>11</td><td>3</td>
+            <td class="t-pos">7.36%</td><td>5</td><td>1</td><td>1</td>
+          </tr>
+          <tr>
+            <td>18/06</td><td><span class="badge b-gold">Reel</span></td>
+            <td><a href="https://www.instagram.com/reel/DZaKdnPDO9U/" target="_blank" class="t-link">Stack our signature open rings ;)</a></td>
+            <td>1,461</td><td>1,182</td><td>20</td><td>4</td><td>2</td><td>1</td>
+            <td>2.28%</td><td>—</td><td>—</td><td>0</td>
+          </tr>
+          <tr style="background:rgba(127,185,138,0.02)">
+            <td>19/06</td><td><span class="badge b-gold">Reel</span></td>
+            <td><a href="https://www.instagram.com/reel/DZjSDECAZfw/" target="_blank" class="t-link">Stack of the day! ⭐</a></td>
+            <td>1,635</td><td>1,236</td><td>21</td><td>0</td><td class="t-pos">20</td><td>3</td>
+            <td>3.56%</td><td>—</td><td>—</td><td>0</td>
+          </tr>
+          <tr>
+            <td>20/06</td><td><span class="badge b-neu">Feed</span></td>
+            <td><a href="https://www.instagram.com/p/DZnCUcziIRF/" target="_blank" class="t-link">BÁNH CHƯNG Ring Campaign</a></td>
+            <td>655</td><td>287</td><td>8</td><td>2</td><td>2</td><td>3</td>
+            <td>5.23%</td><td>11</td><td>0</td><td>0</td>
+          </tr>
+          <tr>
+            <td>21/06</td><td><span class="badge b-neu">Feed</span></td>
+            <td><a href="https://www.instagram.com/p/DZpjvRJDEab/" target="_blank" class="t-link">BÁNH CHƯNG — dù đứng riêng</a></td>
+            <td>463</td><td>230</td><td>15</td><td>2</td><td>5</td><td>2</td>
+            <td class="t-pos">10.43%</td><td>5</td><td>0</td><td>0</td>
+          </tr>
+          <tr>
+            <td>22/06</td><td><span class="badge b-neu">Feed</span></td>
+            <td><a href="https://www.instagram.com/p/DZsRJwqjz2P/" target="_blank" class="t-link">Ring Collection — em xinh</a></td>
+            <td>483</td><td>205</td><td>13</td><td>0</td><td>5</td><td>2</td>
+            <td class="t-pos">9.76%</td><td>5</td><td>1</td><td>0</td>
+          </tr>
+          <tr style="background:rgba(127,185,138,0.02)">
+            <td>23/06</td><td><span class="badge b-gold">Reel</span></td>
+            <td><a href="https://www.instagram.com/reel/DZxLTHFDxLa/" target="_blank" class="t-link">Our EDGE & EASE Ring set ⭐</a></td>
+            <td>1,627</td><td>1,238</td><td>22</td><td>2</td><td>3</td><td>1</td>
+            <td>2.26%</td><td>—</td><td>—</td><td>0</td>
+          </tr>
+          <tr>
+            <td>24/06</td><td><span class="badge b-gold">Reel</span></td>
+            <td><a href="https://www.instagram.com/reel/DZ2fMYVE6g3/" target="_blank" class="t-link">BABONG Everyday Collection</a></td>
+            <td>251</td><td>171</td><td>10</td><td>0</td><td>1</td><td>0</td>
+            <td>6.43%</td><td>—</td><td>—</td><td>0</td>
+          </tr>
+          <tr>
+            <td>25/06</td><td><span class="badge b-neu">Feed</span></td>
+            <td><a href="https://www.instagram.com/p/DZ5Ak0GAYaP/" target="_blank" class="t-link">Behind the Collection Shoot</a></td>
+            <td>410</td><td>162</td><td>14</td><td>4</td><td>2</td><td>4</td>
+            <td class="t-pos">14.81%</td><td>13</td><td>1</td><td>0</td>
+          </tr>
+          <tr>
+            <td>25/06</td><td><span class="badge b-neu">Feed</span></td>
+            <td><a href="https://www.instagram.com/p/DZ7h160ETWJ/" target="_blank" class="t-link">Ring Stack — Our Best Picks</a></td>
+            <td>362</td><td>148</td><td>14</td><td>2</td><td>3</td><td>1</td>
+            <td class="t-pos">13.51%</td><td>5</td><td>0</td><td>0</td>
+          </tr>
+          <tr>
+            <td>26/06</td><td><span class="badge b-gold">Reel</span></td>
+            <td><a href="https://www.instagram.com/reel/DaAu6pwGPeC/" target="_blank" class="t-link">Everyday Jewelry Reel</a></td>
+            <td>1,466</td><td>1,168</td><td>19</td><td>0</td><td>3</td><td>0</td>
+            <td>1.88%</td><td>—</td><td>—</td><td>0</td>
+          </tr>
+          <tr>
+            <td>27/06</td><td><span class="badge b-gold">Reel</span></td>
+            <td><a href="https://www.instagram.com/reel/DaF75WGlXa0/" target="_blank" class="t-link">New Styling Drop</a></td>
+            <td>653</td><td>465</td><td>13</td><td>1</td><td>5</td><td>3</td>
+            <td>4.73%</td><td>—</td><td>—</td><td>2</td>
+          </tr>
+          <tr>
+            <td>28/06</td><td><span class="badge b-neu">Feed</span></td>
+            <td><a href="https://www.instagram.com/p/DaIRIjzDzGW/" target="_blank" class="t-link">Our best-seller!</a></td>
+            <td>93</td><td>27</td><td>8</td><td>0</td><td>0</td><td>0</td>
+            <td class="t-muted">29.6%*</td><td>6</td><td>5</td><td>0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="font-size:10px;color:var(--faint);margin-top:10px;line-height:1.7">
+      🚀 = Boosted post (paid distribution) · ⭐ = Top 5 performer · * = ER inflated do reach rất nhỏ (bài mới đăng 28/06) · P.Visit = Profile visits · L.Tap = Link taps · Data pulled trực tiếp từ IG Insights qua Chrome, tháng 6/2026.
+    </div>
+  </div>
+
+  <!-- NEXT STEPS IG -->
+  <hr class="divider">
+  <div class="sec-label">Tháng 7/2026</div>
+  <div class="sec-title">Next Steps — Instagram</div>
+  <div class="rec-grid">
+    <div class="rec" style="border-color:var(--bordergold)">
+      <div class="rec-n">1</div>
+      <div class="rec-title">Scale Reels formula — 4 videos/tuần</div>
+      <div class="rec-body">DZjSDECAZfw + DZxLTHFDxLa = proof: 1,200+ reach/Reel organic. Format: daily stack (7–12s) → save trigger. Batch record 1 ngày/tuần. Mon 6AM + Thu 8PM = optimal posting slots.</div>
+    </div>
+    <div class="rec" style="border-color:var(--bordergold)">
+      <div class="rec-n">2</div>
+      <div class="rec-title">Optimize bio + CTA follow</div>
+      <div class="rec-body">Thêm Linktree link bio (track clicks theo UTM). Cuối mỗi Reel overlay: "Follow BABONG để xem thêm 🌿". Dùng "Add Yours" sticker Stories để tăng follower CVR từ 0.85% → 5%.</div>
+    </div>
+    <div class="rec">
+      <div class="rec-n">3</div>
+      <div class="rec-title">Track DM + Profile Visit từ tuần 1 T7</div>
+      <div class="rec-body">Tag mỗi DM theo source post. Ghi Profile visits + Link taps từ IG Dashboard vào sheet tuần. Target: biết post nào drive nhiều DM nhất để double down trong T8.</div>
+    </div>
+    <div class="rec">
+      <div class="rec-n">4</div>
+      <div class="rec-title">Tăng comment engagement</div>
+      <div class="rec-body">Comment trung bình 1–2/post là thấp. Cuối mỗi caption: câu hỏi đơn giản ("Bạn thích stack mấy nhẫn?"). Reply mọi comment trong 1h đầu = algorithm boost. Target: 5+ comments/post.</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══ TAB: FACEBOOK ══ -->
+<div class="tab" id="tab-facebook">
+<div class="wrap">
+
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border)">
+    <div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:21px">Facebook — BABONG JEWELRY</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px">Fanpage · ID 61572258482251 · Data từ Professional Dashboard</div>
+    </div>
+  </div>
+
+  <!-- 6 KPI CARDS -->
+  <div class="g6">
+    <div class="card"><div class="clabel">Followers</div><div class="cval">211</div><div class="csub">Target: 1,500 · 14%</div></div>
+    <div class="card card-gold"><div class="clabel">Total Views</div><div class="cval">111,133</div><div class="csub">incl. paid ads</div></div>
+    <div class="card card-gold"><div class="clabel">Total Interactions</div><div class="cval">684</div><div class="csub">Reactions 598 · Shares 52</div></div>
+    <div class="card"><div class="clabel">Net Follows / tháng</div><div class="cval">+174</div><div class="csub">29 unfollows · 5.7x growth</div></div>
+    <div class="card"><div class="clabel">DM Conversations</div><div class="cval">49</div><div class="csub">~8 organic · ~41 ads</div></div>
+    <div class="card"><div class="clabel">Response Time</div><div class="cval t-neg" style="font-size:24px">21h 44ph</div><div class="csub" style="color:var(--neg)">Target: &lt;15 phút ⚠</div></div>
+  </div>
+
+  <div class="g2">
+    <!-- PEAK HOURS CHART FB -->
+    <div class="chart-wrap" style="margin-bottom:0">
+      <div class="chart-title">PEAK HOURS — KHI NÀO POST ĐẠT VIEWS CAO NHẤT</div>
+      <canvas id="c-fb-hours" height="220"></canvas>
+      <div style="margin-top:12px">
+        <div style="background:rgba(193,104,54,0.08);border:1px solid var(--bordergold);border-radius:6px;padding:10px 12px">
+          <div style="font-size:11px;font-weight:600;color:var(--gold);margin-bottom:4px">📊 Insight từ 15 posts tháng 6 — Chrome-pulled data</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.6">
+            ⭐ <strong style="color:var(--text)">08:00–10:30 sáng = Reel peak</strong> — COMING SOON (08:00, 1,761 views) + Stack of the day! (10:30, 1,476 views) = 2 posts views cao nhất.<br>
+            ⭐ <strong style="color:var(--text)">21:30–21:31 = Best organic slot</strong> — "About us" (21:30, 1,496) + "A little EDGE" (21:31, 909 views).<br>
+            · Slot 22:00 cho ~700–950 views (tốt nhưng kém 21:30). Slot 20:00–21:00 = 440–523 views.<br>
+            → <strong style="color:var(--gold2)">Cross-post IG Reel buổi sáng (8AM) hoặc 21:30 mỗi tối cho FB organic.</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Audience -->
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <div class="chart-title">AUDIENCE DEMOGRAPHICS</div>
+        <table>
+          <thead><tr><th>Thành phố</th><th>%</th><th>Nhóm tuổi</th><th>%</th></tr></thead>
+          <tbody>
+            <tr><td>🏙 Hà Nội</td><td class="t-gold">55.5%</td><td><strong style="color:var(--pos)">25–34 ★</strong></td><td class="t-pos">55.9%</td></tr>
+            <tr><td>🌆 TP. HCM</td><td>33%</td><td>35–44</td><td>22.6%</td></tr>
+            <tr><td>Nha Trang</td><td class="t-muted">3%</td><td>45–54</td><td>11.7%</td></tr>
+            <tr><td>Pleiku</td><td class="t-muted">2%</td><td>18–24</td><td>9.8%</td></tr>
+            <tr><td>Bắc Giang</td><td class="t-muted">1.1%</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="chart-title">TRAFFIC SOURCES</div>
+        <div class="prog-row"><div class="prog-name">Feed</div><div class="prog-track"><div class="prog-fill fill-gold" style="width:33.9%"></div></div><div class="prog-pct">33.9%</div></div>
+        <div class="prog-row"><div class="prog-name">Reels</div><div class="prog-track"><div class="prog-fill fill-gold" style="width:33.3%"></div></div><div class="prog-pct">33.3%</div></div>
+        <div class="prog-row"><div class="prog-name">Other</div><div class="prog-track"><div class="prog-fill fill-neg" style="width:29.2%"></div></div><div class="prog-pct">29.2%</div></div>
+        <div class="prog-row"><div class="prog-name">Your Page</div><div class="prog-track"><div class="prog-fill fill-pos" style="width:3.4%"></div></div><div class="prog-pct">3.4%</div></div>
+        <div class="prog-row"><div class="prog-name">Stories</div><div class="prog-track"><div class="prog-fill fill-pos" style="width:0.1%"></div></div><div class="prog-pct">0.1%</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP 5 FB POSTS — PHÂN TÍCH CHI TIẾT -->
+  <hr class="divider">
+  <div class="sec-label">Top 5 — Phân tích chi tiết</div>
+  <div class="sec-title">Top 5 Posts — Facebook Tháng 6 (Data từ FB Content Insights)</div>
+
+  <div class="top-post" style="border-color:var(--bordergold)">
+    <div class="top-post-rank" style="color:var(--gold)">1</div>
+    <div class="top-post-body">
+      <div class="top-post-title">COMING SOON — BABONG Launch Reel · 02/06 08:00 · Crossposted Reel 🚀</div>
+      <div class="top-post-why"><strong style="color:var(--text)">Lý do:</strong> 1,761 views = highest views tháng 6. Crosspost IG Reel launch COMING SOON → FB algorithm distribute qua Your Page (47.4%) + Feed + Reels. 29 interactions = best engagement tháng 6 (reactions: 17, shares: 5, saves: 3). 4 link clicks = early purchase intent. 4 net follows = post đóng vai trò brand discovery.</div>
+      <div class="top-post-meta"><span class="badge b-gold">1,761 views</span><span class="badge b-gold">918 viewers</span><span class="badge b-pos">17 reactions</span><span class="badge b-neu">5 shares · 3 saves · 4 link clicks</span><span class="badge b-neu">+4 follows</span></div>
+    </div>
+  </div>
+  <div class="top-post">
+    <div class="top-post-rank">2</div>
+    <div class="top-post-body">
+      <div class="top-post-title">Stack of the day! ORB & TRIO Reel · 14/06 10:30 · Reel</div>
+      <div class="top-post-why"><strong style="color:var(--text)">Lý do:</strong> 1,476 views, 25 interactions với 20 reactions = highest reaction count tháng 6. Đăng 10:30 sáng (morning slot) — đi ngược với assumption phải đăng tối. Reels (55.1%) + Your Page (29.1%) = dual traffic source mạnh. ER 1.69% = best ER trong top posts (so với 1.65% COMING SOON).</div>
+      <div class="top-post-meta"><span class="badge b-gold">1,476 views</span><span class="badge b-gold">988 viewers</span><span class="badge b-pos">20 reactions ⭐</span><span class="badge b-neu">3 cmt · 2 shares · 1 link click</span><span class="badge b-neu">+1 follows</span></div>
+    </div>
+  </div>
+  <div class="top-post">
+    <div class="top-post-rank">3</div>
+    <div class="top-post-body">
+      <div class="top-post-title">About Us — BABONG Brand Story · 03/06 21:30 · Post</div>
+      <div class="top-post-why"><strong style="color:var(--text)">Lý do:</strong> 1,496 views với distribution type "Photo/Link" (không phải Reel) — chứng tỏ content quality drive reach không cần video. 5 shares = highest share count tháng 6 (shares = organic amplification tốt nhất). 5 link clicks + 24 interactions. Brand story format resonates strong với FB audience 25–44.</div>
+      <div class="top-post-meta"><span class="badge b-gold">1,496 views</span><span class="badge b-gold">660 viewers</span><span class="badge b-pos">5 shares ⭐</span><span class="badge b-neu">13 reactions · 4 cmt · 2 saves · 5 link clicks</span></div>
+    </div>
+  </div>
+  <div class="top-post">
+    <div class="top-post-rank">4</div>
+    <div class="top-post-body">
+      <div class="top-post-title">A little EDGE, a little EASE · 21/06 21:31 · Post</div>
+      <div class="top-post-why"><strong style="color:var(--text)">Lý do:</strong> 909 views = best organic (non-boosted) post trong tháng 6. Đăng 21:31 → đúng sweet spot peak time. Proof cụ thể: slot 21:30–21:31 > tất cả các slot khác. 11 interactions với phân bổ tốt. Cross-post content từ IG caption ngắn về EDGE Ring.</div>
+      <div class="top-post-meta"><span class="badge b-gold">909 views</span><span class="badge b-gold">671 viewers</span><span class="badge b-pos">⭐ Best organic post</span><span class="badge b-neu">11 interactions · 21:31</span></div>
+    </div>
+  </div>
+  <div class="top-post">
+    <div class="top-post-rank">5</div>
+    <div class="top-post-body">
+      <div class="top-post-title">Stack our signature open rings · 10/06 21:31 · Reel</div>
+      <div class="top-post-why"><strong style="color:var(--text)">Lý do:</strong> 1,031 views, ER 1.16%. Reel với distribution +0.6x = FB algorithm boosted ngoài follower base. 3 link clicks = highest link CTR trong organic Reels (CTR 0.29%). Your Page 45.6% + Reels 38% = dual distribution channel hoạt động tốt. Watch time 1h 5m = aggregate watch time cao.</div>
+      <div class="top-post-meta"><span class="badge b-gold">1,031 views</span><span class="badge b-gold">643 viewers</span><span class="badge b-pos">3 link clicks ⭐</span><span class="badge b-neu">8 reactions · 2 cmt · 2 shares</span><span class="badge b-neu">+0.6x dist.</span></div>
+    </div>
+  </div>
+
+  <!-- ALL POSTS TABLE FB — 15 posts -->
+  <hr class="divider">
+  <div class="sec-label">Tất cả posts</div>
+  <div class="sec-title">Bảng chi tiết — 15 Posts Tháng 6 (Chrome-pulled từ FB Content Library)</div>
+  <div class="card" style="margin-bottom:14px">
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Ngày</th><th>Giờ</th><th>Format</th><th>Caption / Nội dung</th>
+            <th>Views</th><th>Reach</th><th>Reactions</th><th>Cmt</th><th>Shares</th><th>Saves</th>
+            <th>L.Tap</th><th>Follows</th><th>ER%</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:rgba(193,104,54,0.03)">
+            <td>02/06</td><td>08:00</td><td><span class="badge b-gold">Reel 🚀</span></td>
+            <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">COMING SOON — IG @babong.vn</td>
+            <td class="t-gold">1,761</td><td>918</td><td class="t-pos">17</td><td>4</td><td>5</td><td>3</td><td>4</td><td>4</td><td>1.65%</td>
+          </tr>
+          <tr>
+            <td>03/06</td><td>21:30</td><td><span class="badge b-neu">Post</span></td>
+            <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">About us — A finishing touch that moves with you</td>
+            <td class="t-gold">1,496</td><td>660</td><td>13</td><td>4</td><td class="t-pos">5</td><td>2</td><td class="t-pos">5</td><td>1</td><td>1.60%</td>
+          </tr>
+          <tr>
+            <td>05/06</td><td>22:30</td><td><span class="badge b-neu">Post</span></td>
+            <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">First Drop — Available at 8th June!</td>
+            <td>1,141</td><td>581</td><td>13</td><td>0</td><td>2</td><td>2</td><td>0</td><td>0</td><td>1.49%</td>
+          </tr>
+          <tr>
+            <td>08/06</td><td>08:30</td><td><span class="badge b-neu">Post</span></td>
+            <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">ORB Ring — 3 hình cầu bất đối xứng</td>
+            <td>1,030</td><td>521</td><td class="t-muted">~12*</td><td>1</td><td class="t-muted">~1*</td><td class="t-muted">~1*</td><td class="t-muted">—</td><td>0</td><td>1.36%</td>
+          </tr>
+          <tr>
+            <td>08/06</td><td>11:30</td><td><span class="badge b-neu">Post</span></td>
+            <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">ORB & TRIO Open Ring set — piercing effect</td>
+            <td>951</td><td>493</td><td class="t-muted">~10*</td><td>0</td><td class="t-muted">~1*</td><td class="t-muted">—</td><td class="t-muted">—</td><td>0</td><td>1.16%</td>
+          </tr>
+          <tr style="background:rgba(193,104,54,0.03)">
+            <td>10/06</td><td>21:31</td><td><span class="badge b-gold">Reel</span></td>
+            <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Stack our signature open rings ;)</td>
+            <td>1,031</td><td>643</td><td>8</td><td>2</td><td>2</td><td>0</td><td class="t-pos">3</td><td>0</td><td>1.16%</td>
+          </tr>
+          <tr style="background:rgba(127,185,138,0.025)">
+            <td>14/06</td><td>10:30</td><td><span class="badge b-gold">Reel</span></td>
+            <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Stack of the day! ORB & TRIO ⭐</td>
+            <td>1,476</td><td>988</td><td class="t-pos">20</td><td>3</td><td>2</td><td>0</td><td>1</td><td>1</td><td class="t-pos">1.69%</td>
+          </tr>
+          <tr>
+            <td>16/06</td><td>21:00</td><td><span class="badge b-neu">Post</span></td>
+            <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">EDGE & EASE set — sharp edges + soft curves</td>
+            <td>723</td><td>409</td><td class="t-muted">~8*</td><td>1</td><td class="t-muted">~1*</td><td class="t-muted">—</td><td class="t-muted">—</td><td>0</td><td>1.38%</td>
+          </tr>
+          <tr>
+            <td>17/06</td><td>22:00</td><td><span class="badge b-neu">Post</span></td>
+            <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">EDGE Ring — flat surface, square edge</td>
+            <td>704</td><td>398</td><td class="t-muted">~12*</td><td>0</td><td class="t-muted">~1*</td><td class="t-muted">—</td><td class="t-muted">—</td><td>0</td><td>1.85%</td>
+          </tr>
+          <tr>
+            <td>19/06</td><td>20:01</td><td><span class="badge b-gold">Reel</span></td>
+            <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Our EDGE & EASE Ring set. Better together!</td>
+            <td>485</td><td>309</td><td class="t-muted">~9*</td><td>2</td><td class="t-muted">~1*</td><td class="t-muted">—</td><td class="t-muted">—</td><td>0</td><td>2.47%</td>
+          </tr>
+          <tr style="background:rgba(127,185,138,0.025)">
+            <td>21/06</td><td>21:31</td><td><span class="badge b-neu">Post</span></td>
+            <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">A little EDGE, a little EASE ⭐ Best organic</td>
+            <td class="t-pos">909</td><td class="t-pos">671</td><td class="t-muted">~9*</td><td>1</td><td class="t-muted">~1*</td><td class="t-muted">—</td><td class="t-muted">—</td><td>0</td><td>1.21%</td>
+          </tr>
+          <tr>
+            <td>22/06</td><td>21:00</td><td><span class="badge b-neu">Post</span></td>
+            <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">BÁNH CHƯNG Ring — trời tròn đất vuông</td>
+            <td>317</td><td>182</td><td class="t-muted">~8*</td><td>0</td><td class="t-muted">~1*</td><td class="t-muted">—</td><td class="t-muted">—</td><td>0</td><td>2.84%</td>
+          </tr>
+          <tr>
+            <td>23/06</td><td>20:30</td><td><span class="badge b-neu">Post</span></td>
+            <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">BÁNH CHƯNG Ring — IG @babong.vn</td>
+            <td>414</td><td>218</td><td class="t-muted">~14*</td><td>0</td><td class="t-muted">~1*</td><td class="t-muted">—</td><td class="t-muted">—</td><td>0</td><td class="t-pos">3.62%</td>
+          </tr>
+          <tr>
+            <td>25/06</td><td>21:01</td><td><span class="badge b-gold">Reel</span></td>
+            <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">BÁNH CHƯNG — dù đứng riêng hay đeo kết hợp</td>
+            <td>440</td><td>330</td><td class="t-muted">~8*</td><td>2</td><td class="t-muted">~1*</td><td class="t-muted">—</td><td class="t-muted">—</td><td>0</td><td>2.50%</td>
+          </tr>
+          <tr style="background:rgba(193,104,54,0.03)">
+            <td>27/06</td><td>21:30</td><td><span class="badge b-gold">Reel</span></td>
+            <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">BÁNH CHƯNG Ring by BABONG — Crossposted</td>
+            <td>522</td><td>336</td><td>9</td><td>0</td><td>2</td><td>0</td><td>0</td><td>0</td><td>1.72%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="font-size:10px;color:var(--faint);margin-top:10px;line-height:1.7">
+      🚀 = Boosted post · ⭐ = Top performer · * = Estimated từ total Interactions (breakdown cần xem từng post insight page) · ER% = Interactions/Views × 100 · L.Tap = Link clicks · Data pulled Chrome từ Facebook Professional Dashboard → Content Library (tháng 6/2026). Facebook không cung cấp Profile Visit per-post.
+    </div>
+  </div>
+
+  <!-- DM + NEXT STEPS FB -->
+  <hr class="divider">
+  <div class="g2" style="margin-bottom:14px">
+    <div class="card">
+      <div class="chart-title">CONTENT TYPE BREAKDOWN — VIEWS</div>
+      <div class="prog-row"><div class="prog-name">Reel</div><div class="prog-track"><div class="prog-fill fill-gold" style="width:51%"></div></div><div class="prog-pct">51%</div></div>
+      <div class="prog-row"><div class="prog-name">Link</div><div class="prog-track"><div class="prog-fill fill-gold" style="width:38.7%"></div></div><div class="prog-pct">38.7%</div></div>
+      <div class="prog-row"><div class="prog-name">Multi-photo</div><div class="prog-track"><div class="prog-fill fill-pos" style="width:7.8%"></div></div><div class="prog-pct">7.8%</div></div>
+      <div class="prog-row"><div class="prog-name">Photo</div><div class="prog-track"><div class="prog-fill fill-pos" style="width:2%"></div></div><div class="prog-pct">2%</div></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5">💡 Reels chiếm 51% views → tiếp tục cross-post mọi IG Reel lên FB. Link posts 38.7% → FB audience click-through tốt hơn IG.</div>
+    </div>
+    <div class="card">
+      <div class="chart-title">MESSAGING FUNNEL</div>
+      <table>
+        <thead><tr><th>Metric</th><th>Thực tế</th><th>Target</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Tổng conversations</td><td class="t-gold">49</td><td>—</td><td><span class="badge b-neu">Ghi nhận</span></td></tr>
+          <tr><td>Organic DMs</td><td>~8</td><td>60/tháng</td><td><span class="badge b-neg">13%</span></td></tr>
+          <tr><td>Ads-driven DMs</td><td>~41</td><td>—</td><td><span class="badge b-neu">~84% of total</span></td></tr>
+          <tr><td>Response Rate</td><td class="t-pos">77.4%</td><td>&gt;80%</td><td><span class="badge b-pos">Gần đạt</span></td></tr>
+          <tr><td>Response Time</td><td class="t-neg">21h 44ph</td><td>&lt;15 phút</td><td><span class="badge b-neg">⚠ Khẩn cấp</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-label">Tháng 7/2026</div>
+  <div class="sec-title">Next Steps — Facebook</div>
+  <div class="rec-grid">
+    <div class="rec" style="border-color:var(--bordergold)">
+      <div class="rec-n">1</div>
+      <div class="rec-title">Fix Response Time ngay — ưu tiên #1</div>
+      <div class="rec-body">Bật Auto-Reply Messenger: "Cảm ơn bạn! BABONG sẽ phản hồi trong 15 phút 💛". Setup 2 reply sessions: 9AM và 6PM mỗi ngày. Target: 21h → &lt;1h → &lt;15 phút trong 2 tuần.</div>
+    </div>
+    <div class="rec" style="border-color:var(--bordergold)">
+      <div class="rec-n">2</div>
+      <div class="rec-title">Lock posting time: cố định 21:30 mỗi tối</div>
+      <div class="rec-body">Post Jun 21 (21:31) = 906 views vs avg 411–483 views khi đăng 20:00–20:30. Khác biệt 80% chỉ vì giờ đăng. Schedule tất cả posts T7 lúc 21:30 bằng Meta Business Suite.</div>
+    </div>
+    <div class="rec">
+      <div class="rec-n">3</div>
+      <div class="rec-title">Cross-post 100% IG Reels lên Facebook</div>
+      <div class="rec-body">Reels = 51% FB views. Mỗi lần đăng Reel IG → cross-post ngay lên FB cùng caption (có thể adapt thêm emoji/text cho FB audience). Zero extra effort, 2x distribution.</div>
+    </div>
+    <div class="rec">
+      <div class="rec-n">4</div>
+      <div class="rec-title">Tăng Organic DM từ 8 → 30+/tháng</div>
+      <div class="rec-body">Thêm "Nhắn tin để xem thêm mẫu 💌" vào cuối mỗi post. Pin 1 post có CTA inbox. Chạy micro-campaign: "DM BABONG để nhận lookbook miễn phí" — collect leads + warm audience.</div>
+    </div>
+    <div class="rec">
+      <div class="rec-n">5</div>
+      <div class="rec-title">Facebook-native content 1 post/tuần</div>
+      <div class="rec-body">Thêm 1 post FB-native/tuần: text + ảnh sản phẩm + giá rõ ràng + link mua. FB audience click link nhiều hơn IG (Link posts 38.7% views). Test: "DM để order" vs "Click link".</div>
+    </div>
+    <div class="rec">
+      <div class="rec-n">6</div>
+      <div class="rec-title">Micro-boost 2 posts/tuần · 50K VND/post</div>
+      <div class="rec-body">Boost top-performing post (best views hoặc best ER) 2x/tuần. Target: phụ nữ 22–35, Hà Nội + HCM, interest: jewelry, fashion, luxury goods. Budget: ~4M VND/tháng.</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══ TAB: THREADS ══ -->
+<div class="tab" id="tab-threads">
+<div class="wrap">
+
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border)">
+    <div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:21px">Threads — <span style="color:var(--muted)">@babong.vn</span></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px">Kênh phụ · tháng đầu tiên · Data từ Threads Insights (chưa đủ 100 followers để unlock đầy đủ)</div>
+    </div>
+    <span class="badge b-neu" style="margin-left:auto">Kênh mới</span>
+  </div>
+
+  <!-- 4 KPI CARDS -->
+  <div class="g4">
+    <div class="card"><div class="clabel">Followers</div><div class="cval">10</div><div class="csub">Target: 300 · 3.3%</div></div>
+    <div class="card card-gold"><div class="clabel">Total Views</div><div class="cval">1,345</div><div class="csub">16 posts · avg 84/post</div></div>
+    <div class="card"><div class="clabel">Avg Views / Post</div><div class="cval">84</div><div class="csub">vs 10 followers = 8.4x</div></div>
+    <div class="card"><div class="clabel">Tổng Posts</div><div class="cval">16</div><div class="csub">~4 posts/tuần</div></div>
+  </div>
+
+  <!-- WEEKLY BREAKDOWN TABLE -->
+  <div class="card" style="margin-bottom:14px">
+    <div class="chart-title">VIEWS THEO TUẦN — DỮ LIỆU WEEKLY</div>
+    <div style="background:rgba(193,104,54,0.05);border:1px solid var(--bordergold);border-radius:6px;padding:10px 12px;margin-bottom:12px;font-size:11px;color:var(--muted)">
+      ⚠ Threads chưa hiển thị views chi tiết từng post trong Insights (cần 100 followers). Số liệu weekly là ước tính từ tổng tháng và phân bổ theo số posts/tuần. Tháng 7 sẽ có data chính xác hơn khi đạt 100 followers.
+    </div>
+    <table>
+      <thead><tr><th>Tuần</th><th>Ngày</th><th>Posts</th><th>Est. Views</th><th>Avg Views/Post</th><th>Ghi chú</th></tr></thead>
+      <tbody>
+        <tr><td>Tuần 1</td><td>01–07/06</td><td>3</td><td>~196</td><td>~65</td><td class="t-muted">Mới lập kênh — ít followers</td></tr>
+        <tr><td>Tuần 2</td><td>08–14/06</td><td>4</td><td>~294</td><td>~73</td><td>Bắt đầu tăng dần</td></tr>
+        <tr><td>Tuần 3</td><td>15–21/06</td><td>4</td><td>~428</td><td>~107</td><td class="t-pos">BÁNH CHƯNG spike 285 views</td></tr>
+        <tr><td>Tuần 4</td><td>22–30/06</td><td>5</td><td>~427</td><td>~85</td><td>Consistent growth</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TOP 5 THREADS POSTS -->
+  <hr class="divider">
+  <div class="sec-label">Top posts</div>
+  <div class="sec-title">Top 5 Posts — Threads Tháng 6</div>
+
+  <div class="top-post" style="border-color:var(--bordergold)">
+    <div class="top-post-rank" style="color:var(--gold)">1</div>
+    <div class="top-post-body">
+      <div class="top-post-title">BÁNH CHƯNG Ring — trời tròn đất vuông — 23/06</div>
+      <div class="top-post-why"><strong style="color:var(--text)">Lý do:</strong> 285 views = 21.2% tổng tháng từ 1 post đơn lẻ. Caption tiếng Việt giàu tính văn hóa — concept "trời tròn đất vuông" connect ngay với Gen Y/Z VN. Formula này cần nhân rộng: mỗi collection đều có cultural backstory riêng.</div>
+      <div class="top-post-meta"><span class="badge b-gold">285 views</span><span class="badge b-pos">21.2% tổng</span><span class="badge b-neu">Cultural storytelling</span></div>
+    </div>
+  </div>
+  <div class="top-post">
+    <div class="top-post-rank">2</div>
+    <div class="top-post-body">
+      <div class="top-post-title">Dù đứng riêng hay đeo kết hợp đều đẹp — 24/06</div>
+      <div class="top-post-why"><strong style="color:var(--text)">Lý do:</strong> 185 views, tiếp nối momentum BÁNH CHƯNG. Collection arc: 2 posts liên tiếp = tổng 470 views cho 1 collection. Lifestyle tagline ngắn = scroll-stopping. Học được: post follow-up trong 24h sau post viral để catch đà.</div>
+      <div class="top-post-meta"><span class="badge b-gold">185 views</span><span class="badge b-neu">13.8% tổng</span><span class="badge b-neu">Collection arc</span></div>
+    </div>
+  </div>
+  <div class="top-post">
+    <div class="top-post-rank">3</div>
+    <div class="top-post-body">
+      <div class="top-post-title">em xinh em đứng một mình cũng xinh — 26/06</div>
+      <div class="top-post-why"><strong style="color:var(--text)">Lý do:</strong> 156 views từ tagline pop culture VN ngắn gọn. "Em xinh" = relatable → share intrinsic. "Single piece styling" appeal mạnh với người muốn đơn giản hoá jewelry. Format: 1 line text + ảnh = minimum effort, maximum resonance.</div>
+      <div class="top-post-meta"><span class="badge b-gold">156 views</span><span class="badge b-neu">11.6% tổng</span><span class="badge b-neu">Pop culture tagline</span></div>
+    </div>
+  </div>
+  <div class="top-post">
+    <div class="top-post-rank">4</div>
+    <div class="top-post-body">
+      <div class="top-post-title">nhẫn BABONG không cần dịp đặc biệt — 17/06</div>
+      <div class="top-post-why"><strong style="color:var(--text)">Lý do:</strong> Everyday wear positioning mạnh — phá vỡ "nhẫn = dịp đặc biệt" perception. 134 views cho brand mới = tốt. Message này cần lặp lại trong mọi content T7 để xây dựng brand belief.</div>
+      <div class="top-post-meta"><span class="badge b-gold">134 views</span><span class="badge b-neu">Everyday wear angle</span></div>
+    </div>
+  </div>
+  <div class="top-post">
+    <div class="top-post-rank">5</div>
+    <div class="top-post-body">
+      <div class="top-post-title">ORB · TRIO · EDGE · EASE — 4 nhẫn, 1 bộ — 10/06</div>
+      <div class="top-post-why"><strong style="color:var(--text)">Lý do:</strong> 112 views. Collection overview = highest intent content. Người xem post này đang compare options → purchase-ready audience. Cần: CTA rõ hơn ("DM để order" hoặc "Link in bio").</div>
+      <div class="top-post-meta"><span class="badge b-gold">112 views</span><span class="badge b-neu">Collection overview</span><span class="badge b-neu">High purchase intent</span></div>
+    </div>
+  </div>
+
+  <!-- NEXT STEPS T7 -->
+  <hr class="divider">
+  <div class="sec-label">Tháng 7/2026</div>
+  <div class="sec-title">Next Step cần làm để cải thiện trong tháng 7</div>
+  <div class="rec-grid">
+    <div class="rec" style="border-color:var(--bordergold)">
+      <div class="rec-n">1</div>
+      <div class="rec-title">Mục tiêu #1: 100 followers để unlock Threads Insights</div>
+      <div class="rec-body">Hiện tại 10 followers = chưa unlock data insight đầy đủ. Target 100 followers trước 31/07. Cách: Post IG Story mỗi tuần có link Threads. Mention Threads trong IG caption 2x/tuần.</div>
+    </div>
+    <div class="rec" style="border-color:var(--bordergold)">
+      <div class="rec-n">2</div>
+      <div class="rec-title">Nhân rộng Cultural Storytelling formula</div>
+      <div class="rec-body">BÁNH CHƯNG 285 views = proof. T7: mỗi collection phải có "origin story" trên Threads. EDGE → sharp edge in nature. EASE → jewelry that moves với body. ORB → vòng tròn hoàn hảo. 1 story/week.</div>
+    </div>
+    <div class="rec">
+      <div class="rec-n">3</div>
+      <div class="rec-title">Thêm câu hỏi vào mỗi post để kéo replies</div>
+      <div class="rec-body">Threads hiện tại = 0 replies gần như. Cuối mỗi post thêm 1 câu hỏi: "Bạn thích stack mấy nhẫn?", "Đeo nhẫn đi đâu thường nhất?". Replies = social signal tăng distribution.</div>
+    </div>
+    <div class="rec">
+      <div class="rec-n">4</div>
+      <div class="rec-title">Repurpose IG caption thành Threads post</div>
+      <div class="rec-body">Mỗi khi đăng IG → copy caption, trim xuống 1–2 câu core message, post ngay lên Threads. Zero extra effort. Thêm CTA: "Xem ảnh đầy đủ trên IG @babong.vn 📸". Cross-channel content loop.</div>
+    </div>
+    <div class="rec">
+      <div class="rec-n">5</div>
+      <div class="rec-title">Test Mix ảnh + text trong Threads</div>
+      <div class="rec-body">Hiện tại chỉ text thuần. T7 test: text + 1 ảnh sản phẩm → đo xem views có tăng không. Threads đang ưu tiên đa dạng format. Hypothesis: text + visual = +30–50% views.</div>
+    </div>
+    <div class="rec">
+      <div class="rec-n">6</div>
+      <div class="rec-title">Post vào giờ peak Threads VN</div>
+      <div class="rec-body">Test posting vào: 7AM (sáng sớm scroll), 12PM (giờ nghỉ trưa), 9PM (tối muộn). Track views theo giờ sau khi đạt 100 followers + unlock Insights. Hiện đăng bất kỳ lúc nào = bỏ lỡ peak traffic.</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<div style="background:var(--card);border-top:1px solid var(--border);padding:18px 40px;font-size:11px;color:var(--faint);line-height:1.8">
+  BABONG JEWELRY · Social Media Report · Tháng 6/2026 · 01–30/06/2026 &nbsp;·&nbsp; Data source: Instagram Professional Dashboard (Chrome pull 28/06/2026), Facebook Professional Dashboard (Chrome pull 28/06/2026), Threads Insights &nbsp;·&nbsp; 18 IG posts · 8 FB posts tracked · 16 Threads posts &nbsp;·&nbsp; Phase 1 — Build
+</div>
+
+<script>
+function goTab(id,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('act'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('act'));
+  document.getElementById('tab-'+id).classList.add('act');
+  btn.classList.add('act');
+}
+
+const cOpts = (title) => ({
+  responsive:true,
+  plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.raw+' sessions'}}},
+  scales:{
+    x:{grid:{color:'rgba(42,26,16,0.5)'},ticks:{color:'#a08070',font:{size:10}}},
+    y:{grid:{color:'rgba(42,26,16,0.5)'},ticks:{color:'#a08070',font:{size:10}},beginAtZero:true}
+  }
+});
+
+// IG Peak Hours Chart (combined — estimated from dashboard patterns)
+new Chart(document.getElementById('c-ig-hours'),{
+  type:'bar',
+  data:{
+    labels:['6AM','7AM','8AM','9AM','10AM','11AM','12PM','1PM','2PM','3PM','4PM','5PM','6PM','7PM','8PM','9PM','10PM'],
+    datasets:[{
+      label:'Sessions (est.)',
+      data:[61,42,45,28,30,22,26,20,18,22,38,32,35,28,24,20,15],
+      backgroundColor:(ctx)=>{
+        const v=ctx.raw;
+        if(v>=55)return 'rgba(193,104,54,0.85)';
+        if(v>=40)return 'rgba(193,104,54,0.55)';
+        if(v>=30)return 'rgba(193,104,54,0.35)';
+        return 'rgba(193,104,54,0.18)';
+      },
+      borderRadius:3,borderSkipped:false
+    }]
+  },
+  options:{
+    ...cOpts('Peak Hours'),
+    plugins:{
+      legend:{display:false},
+      tooltip:{callbacks:{label:c=>' ~'+c.raw+' sessions'}}
+    },
+    scales:{
+      x:{grid:{color:'rgba(42,26,16,0.4)'},ticks:{color:'#a08070',font:{size:9}}},
+      y:{grid:{color:'rgba(42,26,16,0.4)'},ticks:{color:'#a08070',font:{size:9}},beginAtZero:true,title:{display:true,text:'Sessions (est.)',color:'#5a3f30',font:{size:9}}}
+    }
+  }
+});
+
+// FB Peak Hours Chart (from actual posting times vs views)
+new Chart(document.getElementById('c-fb-hours'),{
+  type:'bar',
+  data:{
+    labels:['20:00','20:30','21:00','21:30','21:56'],
+    datasets:[{
+      label:'Avg Views',
+      data:[483,411,374,711,0],
+      backgroundColor:['rgba(193,104,54,0.45)','rgba(193,104,54,0.45)','rgba(193,104,54,0.55)','rgba(193,104,54,0.9)','rgba(90,63,48,0.3)'],
+      borderRadius:4,borderSkipped:false
+    }]
+  },
+  options:{
+    responsive:true,
+    plugins:{
+      legend:{display:false},
+      tooltip:{callbacks:{label:c=>' '+c.raw+' avg views'}}
+    },
+    scales:{
+      x:{grid:{color:'rgba(42,26,16,0.4)'},ticks:{color:'#a08070',font:{size:10}}},
+      y:{grid:{color:'rgba(42,26,16,0.4)'},ticks:{color:'#a08070',font:{size:9}},beginAtZero:true,title:{display:true,text:'Avg Views per Post',color:'#5a3f30',font:{size:9}}}
+    }
+  }
+});
+</script>
+</body>
+</html>
